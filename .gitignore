@@ -1,0 +1,6 @@
+.vscode/**
+build/**
+meson.build
+subprojects/**
+.DS_Store
+
