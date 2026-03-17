@@ -13,7 +13,10 @@ class Classroom{
         std::string difficulty;
 
         std::vector<Student> studentsVector;
+        
         void advance(); //Utvikler klasserommet fram et tidssteg, skal gå gjennom studentene og se om de skal rekke opp hånd
+
+        std::vector<Student>& getStudentVector();
 };
 
 

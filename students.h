@@ -18,20 +18,25 @@ class Student{
 
         bool giveCandy(); //skal gi goderi til student, returnere om det funka, skal endre status fra Raised eller fra unhappy til Idle
 
+        Status status = Status::Idle;  //status skal starte som idle
+
         void changeStatus(std::chrono::duration<double> delta_time); //endrer status over tid
-
-        Status getStatus(); //gir statusen til studenten
-
 
 
         TDT4102::Point placement; //plassering
         double eagerness; //rate i eksponensialfordeling
 
-        double timeToHandDown = 5; //time left on handraising
-        double timeToAngryFace = 10; //time left until angry
+        double timeToHandDown = 50; //time left on handraising
+        double timeToAngryFace = 100; //time left until angry
         double timeToRaisedHand;
 
-        Status status = Status::Idle; //status skal starte som idle
+        //get og set funksjoner:
+
+        Status& getStatus(); //gir statusen til studenten
+        double& getTimeToHandDown();
+
+
+
 
         //lage en operator som kan printe student-objekter, tror jeg må bruke friend og putten den utenfor, vet ikke hvorfor, finn ut av det :)
 
