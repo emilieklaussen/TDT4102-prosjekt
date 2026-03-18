@@ -9,14 +9,15 @@ Student::Student(
 {
     std::random_device rd;
 
-    std::uniform_real_distribution<double> distribDiffeager(lowerboundDifficulty,upperboudDifficulty); //fordeling
-    std::uniform_real_distribution<double> distribDiffraised(100,150); // tilfeldige verdier for en initialisert startverdi, kan bruke annen fordeling osv
+    std::uniform_real_distribution<double> distribDiffeager(lowerboundDifficulty,upperboudDifficulty); //fordeling for grensene for lambda
 
     eagerness = distribDiffeager(rd);
 
+    std::exponential_distribution<double> distExp(eagerness); // kan være noe trøbbel her
+
     placement = position;
 
-    timeToRaisedHand = distribDiffraised(rd); //initilaisert verdi for første runde
+    timeToRaisedHand = distExp(rd);
 
 }
 
@@ -27,7 +28,7 @@ void Student::changeStatus(std::chrono::duration<double> delta_time) //sjekk om 
         if(timeToRaisedHand < 0){
             status = Status::Raised; //når tiden har gått ut, rekk opp hånd
             std::random_device rd; //trekk en ny eksponentialfordeling
-            std::exponential_distribution<double> distExp(eagerness); //finn riktig måte for dette
+            std::exponential_distribution<double> distExp(eagerness); // kan være noe trøbbel her
     
             timeToRaisedHand = distExp(rd); //ny verdi for samme greie
         }else{

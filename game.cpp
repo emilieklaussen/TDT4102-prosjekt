@@ -8,7 +8,7 @@ Classroom::Classroom(int numberOfStudents, std::string level) //initialisere et 
 {
     // pass på at to like studenter ikke sitter ved siden av hverandre
     for (int i = 0; i<numberOfStudents; i++){
-        Student s{0.0000001,00000.1,{1,1}}; //eagerness upper og lower bound, position(som ikke brukes akkurat nå)
+        Student s{0.005,0.01,{1,1}}; //eagerness upper og lower bound, position(som ikke brukes akkurat nå)
         Classroom::studentsVector.push_back(s);
         //std::cout << studentsVector.at(i) << std::endl; // PRINTER STUDENTENE I CLASSROOM
 
@@ -22,8 +22,6 @@ std::vector<Student> &Classroom::getStudentVector()
 
 /*
 syntax:
-
-
 for (int& element : data_vector) {
             std::cout << element << " ";
         }
@@ -32,7 +30,6 @@ for (int& element : data_vector) {
 
 void Classroom::advance() //får tiden til å gå framover
 {
-    //std::cout << "Denne printes veldig treigt - hehe, koden min er megaslow" << std::endl;
     //start en klokke, det er tiden nå
     auto last_frame = std::chrono::steady_clock::now();
     int gameisrunning = 100;

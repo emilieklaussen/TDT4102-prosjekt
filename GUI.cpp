@@ -28,7 +28,7 @@ void drawpicture(Classroom klasserom) {
 
         TDT4102::Point topLeftCorner {0, 0};
         int imageWidth = 1000;
-        int imageHeight = 800; //disse må fikses så det ikke er whitespace
+        int imageHeight = 750; //disse må fikses så det ikke er whitespace
 
         int imageWidthStudent = 150;
         int imageHeightStudent = 100;

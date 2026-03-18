@@ -9,9 +9,9 @@ class Candy{
         int getPrice();
         int getSize();
 
-    private:
         int price;
         int size;
+
 };
 
 class Celery : public Candy{
