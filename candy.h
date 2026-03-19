@@ -1,4 +1,5 @@
 #pragma once
+#include <chrono>
 
 //enum class Preferance{Caramel, Chocolate, Celery, Liqorice};
 
@@ -12,9 +13,11 @@ class Candy{
         int price;
         int size;
 
-        float candyPositionX;
-        float candyPositionY;
+        double xPositionCandy;
+        double yPositionCandy;
+        
 
+        void throwCandy(double v0, double teta, double g, std::chrono::duration<double> t);
 
 };
 
