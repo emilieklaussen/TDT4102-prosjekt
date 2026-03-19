@@ -12,6 +12,10 @@ class Candy{
         int price;
         int size;
 
+        float candyPositionX;
+        float candyPositionY;
+
+
 };
 
 class Celery : public Candy{
