@@ -20,13 +20,11 @@ std::vector<Student> &Classroom::getStudentVector()
     return studentsVector;
 }
 
-/*
-syntax:
-for (int& element : data_vector) {
-            std::cout << element << " ";
-        }
-            
-*/
+void Classroom::moveTeacher(TDT4102::AnimationWindow window) //putte dette inn i klassroom.advance?
+{
+
+}
+
 
 void Classroom::advance() //får tiden til å gå framover
 {
@@ -41,10 +39,9 @@ void Classroom::advance() //får tiden til å gå framover
 
         for (Student& student : getStudentVector()){ //her må jeg gjøre noe med en referanse tror jeg
             student.changeStatus(delta_time); //endrer status hvis nødvendig
-            std::cout << student << std::endl; //printer studentene
     
         }
-
+        // beveger læreren:
         gameisrunning -= 1;
 
     } 

@@ -2,11 +2,66 @@
 #include "students.h"
 #include "game.h"
 
+// konstanter for bildene:
+int imageWidth = 1000; //bakgrunn
+int imageHeight = 750; //disse må fikses så det ikke er whitespace
+
+int imageWidthStudent = 55; //disse skal variere og ikke være konstante
+int imageHeightStudent = 100;
+
+int imageWidthTeacher = 600;
+int imageHeightTeacher = 600;
+
+//konstanter for koordinater
+int xCoordinateTeacher = 400; //startverdi
+
+//Vektor med lovlige posisjoner for studenter:
+
+//Datatype som kan holde doubles, siden TDT4102 bare har ints;
+
+struct PointDouble{
+    double x;
+    double y;
+};
+std::vector<TDT4102::Point> legalPositions = {
+    {420, 195+59-15}, {450, 195+59-15}, {480, 195+59-15}, {508, 195+59-15}, {540, 195+59-15}, {560, 195+59-15},
+    {425, 225-70}, {449, 225-70}, {473, 225-70}, {497, 225-70}, {521, 225-70}, {545, 225-70},
+    {410, 255}, {439, 255}, {468, 255}, {497, 255}, {526, 255}, {555, 255},
+    {390, 290}, {425, 290}, {460, 290}, {495, 290}, {530, 290}, {565, 290},
+    {370, 325}, {411, 325}, {452, 325}, {493, 325}, {534, 325}, {575, 325},
+    {355, 360}, {402, 360}, {449, 360}, {496, 360}, {543, 360}, {590, 360}
+
+}; //AI generert
+
+std::vector<int> studentWitdths = 
+{
+    30, 30, 30, 30, 30, 30,
+    32, 32, 32, 32, 32, 32,
+    26, 26, 26, 26, 26, 26,
+    32, 32, 32, 32, 32, 32,
+    38, 38, 38, 38, 38, 38, 
+    45, 45, 45, 45, 45, 45
+ 
+}; //AI generert
+
+
+std::vector<int> studentHeights = 
+{
+    52, 52, 52, 52, 52, 52,
+    63, 63, 63, 63, 63, 63,
+    26, 26, 26, 26, 26, 26,
+    32, 32, 32, 32, 32, 32,
+    38, 38, 38, 38, 38, 38, 
+    45, 45, 45, 45, 45, 45
+
+};
+
+
 void drawpicture(Classroom klasserom) {
     TDT4102::AnimationWindow window;
 
     //tegne bakgrunn:
-    TDT4102::Image backround("images/students/backround/Classroom_picture.png");
+    TDT4102::Image backround("images/Backround.png");
 
         // tegne studenter;
 
@@ -16,7 +71,7 @@ void drawpicture(Classroom klasserom) {
     har jo en posisjon i klassen sin, så dette kan plasseres et helt annet sted), f.eks kan 
     man bare hente ut den ferdige posisjonen til hver student*/
 
-    TDT4102::Image boy("images/students/boyidle.png");
+    TDT4102::Image boy("images/bulk-image-crop/girlidle.png");
 
 
     while(!window.should_close()) {
@@ -27,11 +82,7 @@ void drawpicture(Classroom klasserom) {
         klasserom.advance();
 
         TDT4102::Point topLeftCorner {0, 0};
-        int imageWidth = 1000;
-        int imageHeight = 750; //disse må fikses så det ikke er whitespace
 
-        int imageWidthStudent = 150;
-        int imageHeightStudent = 100;
 
         window.draw_image(topLeftCorner, backround, imageWidth, imageHeight);
         for (int i = 0; i<klasserom.getStudentVector().size(); i++){
@@ -41,25 +92,38 @@ void drawpicture(Classroom klasserom) {
             TDT4102::Point position = {x,y};
             positionVector.push_back(position);
 
-            //logikk for tegning
+            //logikk for tegning av studenter, denne må utvides til alle folkene, og kan sikkert være en egen funksjon
             Student student = klasserom.getStudentVector().at(i);
             if (student.status == Status::Idle){
-                TDT4102::Image boy("images/students/idlegirl2.png");
-                window.draw_image(positionVector.at(i), boy, imageWidthStudent, imageHeightStudent);
+                TDT4102::Image boy("images/bulk-image-crop/idlegirl2.png");
+                window.draw_image(legalPositions.at(i), boy, studentWitdths.at(i), studentHeights.at(i));
             } else if (student.status == Status::Raised){
                 std::cout << "Denne if sjekken utføres, så noen studenter har faktsik status Raised, og klasserommet går fram i tid" << std::endl;
-                TDT4102::Image boy("images/students/raisedgirl2.png");
-                window.draw_image(positionVector.at(i), boy, imageWidthStudent, imageHeightStudent);
+                TDT4102::Image boy("images/bulk-image-crop/raisedgirl2.png");
+                window.draw_image(legalPositions.at(i), boy, studentWitdths.at(i), studentHeights.at(i));
             } else if (student.status == Status::Unhappy){
-                TDT4102::Image boy("images/students/unhappy girl2.png");
-                window.draw_image(positionVector.at(i), boy, imageWidthStudent, imageHeightStudent);
+                TDT4102::Image boy("images/bulk-image-crop/unhappy girl2.png");
+                window.draw_image(legalPositions.at(i), boy, studentWitdths.at(i), studentHeights.at(i));
             }
 
-
-
-            //tegning:
             
         }
+        // Tegne og bevege læreren (dette burde også puttes i en funksjon hehe):
+        bool rightArrowPressed = window.is_key_down(KeyboardKey::RIGHT); //kan hende disse burde være i klassen
+        bool leftArrowPressed = window.is_key_down(KeyboardKey::LEFT);
+
+        if(rightArrowPressed){ //hadde først while her
+            xCoordinateTeacher += 10;
+        } 
+    
+        if(leftArrowPressed){
+            xCoordinateTeacher -= 10;
+        }
+
+        TDT4102::Image bart("/Users/emiliekristinnygard/Documents/C++/Prosjekt/images/teacherbetter.png");
+
+        window.draw_image({xCoordinateTeacher, klasserom.yCoordinateTeacher},bart ,imageWidthTeacher ,imageHeightTeacher);
+
         
         window.next_frame();
     }

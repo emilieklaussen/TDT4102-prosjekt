@@ -17,6 +17,12 @@ class Classroom{
         void advance(); //Utvikler klasserommet fram et tidssteg, skal gå gjennom studentene og se om de skal rekke opp hånd
 
         std::vector<Student>& getStudentVector();
+
+        int xCoordinateTeacher = 500; //denne brukes ikke akkurat nå, men burde nok gjøre det!
+        int yCoordinateTeacher = 300; //denne brukes
+    
+        void moveTeacher(TDT4102::AnimationWindow window); //denne brukes ikke akkurat nå, men burde nok brukes, dens tilsvarende implementasjon ligger i GUI.h
+
 };
 
 
