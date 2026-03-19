@@ -5,7 +5,7 @@
 // Må ha en klasse med studenter
 
 enum class Status{Raised, Idle, Unhappy};
-enum class Preferance{Liqorice, Orange, Choclate, Celery};
+//enum class Preferance{Liqorice, Orange, Choclate, Celery};
 
 
 class Student{
@@ -16,7 +16,9 @@ class Student{
                 TDT4102::Point position);        //konstruktør, initilisere posisjon, eagerness, preferance,
 
 
-        bool giveCandy(); //skal gi goderi til student, returnere om det funka, skal endre status fra Raised eller fra unhappy til Idle
+        void giveCandy() //oppdaterer status på student, og endrer bool gotCandy til true
+
+        bool gotCandy; //slutter å rekke opp hånda hvis den har fått en candy
 
         Status status = Status::Idle;  //status skal starte som idle
 
@@ -33,10 +35,7 @@ class Student{
         //get og set funksjoner:
 
         Status& getStatus(); //gir statusen til studenten
-        double& getTimeToHandDown();
-
-
-
+   
 
         //lage en operator som kan printe student-objekter, tror jeg må bruke friend og putten den utenfor, vet ikke hvorfor, finn ut av det :)
 

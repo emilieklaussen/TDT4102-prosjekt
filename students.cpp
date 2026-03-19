@@ -13,7 +13,7 @@ Student::Student(
 
     eagerness = distribDiffeager(rd);
 
-    std::exponential_distribution<double> distExp(eagerness); // kan være noe trøbbel her
+    std::exponential_distribution<double> distExp(eagerness);
 
     placement = position;
 
