@@ -28,7 +28,7 @@ for (int& element : data_vector) {
             
 */
 
-void Classroom::advance() //får tiden til å gå framover
+void Classroom::advance() //får studentene til å rekke opp og ned hånda på tilfeldige tidspunker
 {
     //start en klokke, det er tiden nå
     auto last_frame = std::chrono::steady_clock::now();
