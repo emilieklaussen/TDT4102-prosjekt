@@ -1,5 +1,4 @@
 class Teacher{
     int x;
-
 };
 

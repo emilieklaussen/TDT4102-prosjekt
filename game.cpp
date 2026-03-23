@@ -26,7 +26,7 @@ void Classroom::moveTeacher(TDT4102::AnimationWindow window) //putte dette inn i
 }
 
 
-void Classroom::advance() //får studentene til å rekke opp og ned hånda på tilfeldige tidspunker
+void Classroom::advance() // burde denne være i controll??????
 {
     //start en klokke, det er tiden nå
     auto last_frame = std::chrono::steady_clock::now();

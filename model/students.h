@@ -1,6 +1,6 @@
 #pragma once
 #include "AnimationWindow.h"
-#include <iostream> //vet ikke om dette er riktig include (må googles)
+#include <iostream> 
 
 // Må ha en klasse med studenter
 
@@ -16,7 +16,7 @@ class Student{
                 TDT4102::Point position);        //konstruktør, initilisere posisjon, eagerness, preferance,
 
 
-        void giveCandy() //oppdaterer status på student, og endrer bool gotCandy til true
+        void giveCandy(); //oppdaterer status på student, og endrer bool gotCandy til true
 
         bool gotCandy; //slutter å rekke opp hånda hvis den har fått en candy
 

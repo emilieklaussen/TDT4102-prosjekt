@@ -1,6 +1,6 @@
 class Game{
     int level;
-    //t0 
+    //t0 (tid 0)
     // Model model;
     // GUI gui;
     Game(); //oppretter instans av model og gui

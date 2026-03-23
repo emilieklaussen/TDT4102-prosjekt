@@ -1,11 +1,39 @@
+#pragma once
+#include <chrono>
+
+//enum class Preferance{Caramel, Chocolate, Celery, Liqorice};
+
 class Candy{
-    int price;
-    int size;
+    public:
+        // konstruktør
+        virtual void consume();
 
-    int x;
-    int y;
+        int price;
+        int size;
 
-    //Candytrajectory throwCandy();
+        int x;
+        int y;
+        
 
-    //Image image
+        void throwCandy(double v0, double teta, double g, std::chrono::duration<double> t);
+
 };
+
+class Celery : public Candy{
+    void consume() override;
+
+};
+
+class Caramel : public Candy{
+    void consume() override;
+
+};
+
+class Liqorice : public Candy{
+    void consume() override;
+};
+
+class Chocolate : public Candy{
+    void consume() override;
+};
+
