@@ -6,7 +6,7 @@
 
 Classroom::Classroom(int numberOfStudents, std::string level) //initialisere et klasserom med studenter
 {
-    // pass på at to like studenter ikke sitter ved siden av hverandre
+    // pass på at to like studenter ikke sitter ved siden av hverandre, finn en måte sånn at studentene faktisk er forskjellige
     for (int i = 0; i<numberOfStudents; i++){
         Student s{0.005,0.01,{1,1}}; //eagerness upper og lower bound, position(som ikke brukes akkurat nå)
         Classroom::studentsVector.push_back(s);
@@ -26,7 +26,7 @@ void Classroom::moveTeacher(TDT4102::AnimationWindow window) //putte dette inn i
 }
 
 
-void Classroom::advance() // burde denne være i controll??????
+void Classroom::advance() // burde denne være i controll?????? 
 {
     //start en klokke, det er tiden nå
     auto last_frame = std::chrono::steady_clock::now();
@@ -41,7 +41,6 @@ void Classroom::advance() // burde denne være i controll??????
             student.changeStatus(delta_time); //endrer status hvis nødvendig
     
         }
-        // beveger læreren:
         gameisrunning -= 1;
 
     } 

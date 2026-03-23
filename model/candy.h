@@ -3,7 +3,7 @@
 
 //enum class Preferance{Caramel, Chocolate, Celery, Liqorice};
 
-class Candy{
+class Candy{ // denne må ha noe med arv
     public:
         // konstruktør
         virtual void consume();
