@@ -9,7 +9,3 @@ void Candy::throwCandy(double v0, double teta, double g, std::chrono::duration<d
 
 
 
-
-
-
-

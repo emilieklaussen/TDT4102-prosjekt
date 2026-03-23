@@ -1,20 +1,23 @@
+#include "AnimationWindow.h"
 
 class GUI{
-    //Window window;
-    //int bakgrunnshøyde;
-    //int bakgrunnsvidde;
+    TDT4102::AnimationWindow window;
+
+    //draw backround:
+
+    int imageWidth = 1000; //bakgrunn
+    int imageHeight = 750; //disse må fikses så det ikke er whitespace
+    TDT4102::Point topLeftCorner {0, 0};
+
     //double heightratiostudent;
-
-    //drawStudents();
-    //drawTeacher();
-    //draw candy
-    /*
-    simulatetrajectory();
-    draw backround();
-
+    void drawBackround();
+    void drawStudents();
+    void drawTeacher();
+    void drawCandy();
     
-    */
-    
+    void simulateTrajectory();
+
+
 
 
 

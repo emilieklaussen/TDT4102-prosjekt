@@ -7,6 +7,8 @@ class Game{
     //void Start();
 
     //sjekker om du har trykka på piltastene
+    bool rightArrowPressed = window.is_key_down(KeyboardKey::RIGHT);
+    bool leftArrowPressed = window.is_key_down(KeyboardKey::LEFT);
 
 
 };
