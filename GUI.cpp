@@ -98,7 +98,6 @@ void drawpicture(Classroom klasserom) {
                 TDT4102::Image boy("images/bulk-image-crop/idlegirl2.png");
                 window.draw_image(legalPositions.at(i), boy, studentWitdths.at(i), studentHeights.at(i));
             } else if (student.status == Status::Raised){
-                std::cout << "Denne if sjekken utføres, så noen studenter har faktsik status Raised, og klasserommet går fram i tid" << std::endl;
                 TDT4102::Image boy("images/bulk-image-crop/raisedgirl2.png");
                 window.draw_image(legalPositions.at(i), boy, studentWitdths.at(i), studentHeights.at(i));
             } else if (student.status == Status::Unhappy){
