@@ -1,6 +1,7 @@
 #include "game.h"
 #include <string>
 #include <chrono>
+#include "candy.h"
 
 
 
@@ -32,10 +33,14 @@ void Classroom::advance() //får studentene til å rekke opp og ned hånda på t
     auto last_frame = std::chrono::steady_clock::now();
     int gameisrunning = 100;
 
+    Candy candy;
+
     while(gameisrunning > 0){// finn ut en condition her
         auto current_frame = std::chrono::steady_clock::now();
         // lagre delta_tid siden forrige frame
         std::chrono::duration<double> delta_time = current_frame - last_frame; //noe med .count() her
+
+        candy.throwCandy(5000, 57, 9.81, delta_time);
 
         for (Student& student : getStudentVector()){ //her må jeg gjøre noe med en referanse tror jeg
             student.changeStatus(delta_time); //endrer status hvis nødvendig

@@ -1,6 +1,7 @@
 #include "GUI.h" 
 #include "students.h"
 #include "game.h"
+#include "candy.h"
 
 // konstanter for bildene:
 int imageWidth = 1000; //bakgrunn
@@ -111,6 +112,7 @@ void drawpicture(Classroom klasserom) {
         bool rightArrowPressed = window.is_key_down(KeyboardKey::RIGHT); //kan hende disse burde være i klassen
         bool leftArrowPressed = window.is_key_down(KeyboardKey::LEFT);
 
+
         if(rightArrowPressed){ //hadde først while her
             xCoordinateTeacher += 10;
         } 
@@ -118,6 +120,15 @@ void drawpicture(Classroom klasserom) {
         if(leftArrowPressed){
             xCoordinateTeacher -= 10;
         }
+
+        // Kaste candy:
+        Candy candy;
+
+        bool enterPressed = window.is_key_down(KeyboardKey::ENTER);
+
+
+
+
 
         TDT4102::Image bart("/Users/emiliekristinnygard/Documents/C++/Prosjekt/images/teacherbetter.png");
 
