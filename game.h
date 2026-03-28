@@ -1,5 +1,6 @@
 #pragma once
 #include "students.h"
+#include "candy.h"
 #include <vector>
 #include <string>
 
@@ -14,7 +15,7 @@ class Classroom{
 
         std::vector<Student> studentsVector;
         
-        void advance(); //Utvikler klasserommet fram et tidssteg, skal gå gjennom studentene og se om de skal rekke opp hånd
+        void advance(Candy& candy); //Utvikler klasserommet fram et tidssteg, skal gå gjennom studentene og se om de skal rekke opp hånd
 
         std::vector<Student>& getStudentVector();
 

@@ -8,6 +8,7 @@
 int main() {
 
     //Teste classroom:, nyttig å lage en operator for å kunne printe studenter
+
     Classroom klasserom1(12, "lett");
     //
 

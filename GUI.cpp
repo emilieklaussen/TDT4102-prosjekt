@@ -2,6 +2,9 @@
 #include "students.h"
 #include "game.h"
 #include "candy.h"
+#include "teacher.h"
+
+TDT4102::Image candy1("images/candy1.png");
 
 // konstanter for bildene:
 int imageWidth = 1000; //bakgrunn
@@ -13,9 +16,6 @@ int imageHeightStudent = 100;
 int imageWidthTeacher = 600;
 int imageHeightTeacher = 600;
 
-//konstanter for koordinater
-int xCoordinateTeacher = 400; //startverdi
-
 //Vektor med lovlige posisjoner for studenter:
 
 //Datatype som kan holde doubles, siden TDT4102 bare har ints;
@@ -24,6 +24,7 @@ struct PointDouble{
     double x;
     double y;
 };
+
 std::vector<TDT4102::Point> legalPositions = {
     {420, 195+59-15}, {450, 195+59-15}, {480, 195+59-15}, {508, 195+59-15}, {540, 195+59-15}, {560, 195+59-15},
     {425, 225-70}, {449, 225-70}, {473, 225-70}, {497, 225-70}, {521, 225-70}, {545, 225-70},
@@ -57,6 +58,11 @@ std::vector<int> studentHeights =
 
 };
 
+//initialiserer en candy (burde absolutt ikke gjøres her)
+Candy candypiece(10);
+
+Teacher teacher;
+
 
 void drawpicture(Classroom klasserom) {
     TDT4102::AnimationWindow window;
@@ -80,7 +86,7 @@ void drawpicture(Classroom klasserom) {
         std::string coordinateText = std::to_string(mouseCoordinates.x) + ", " + std::to_string(mouseCoordinates.y);
         window.draw_text(mouseCoordinates, coordinateText);
 
-        klasserom.advance();
+        klasserom.advance(candypiece);
 
         TDT4102::Point topLeftCorner {0, 0};
 
@@ -114,25 +120,38 @@ void drawpicture(Classroom klasserom) {
 
 
         if(rightArrowPressed){ //hadde først while her
-            xCoordinateTeacher += 10;
+            teacher.x += 10;
         } 
     
         if(leftArrowPressed){
-            xCoordinateTeacher -= 10;
+            teacher.x -= 10;
         }
-
-        // Kaste candy:
-        Candy candy;
-
-        bool enterPressed = window.is_key_down(KeyboardKey::ENTER);
-
-
-
 
 
         TDT4102::Image bart("/Users/emiliekristinnygard/Documents/C++/Prosjekt/images/teacherbetter.png");
 
-        window.draw_image({xCoordinateTeacher, klasserom.yCoordinateTeacher},bart ,imageWidthTeacher ,imageHeightTeacher);
+        window.draw_image({teacher.x, klasserom.yCoordinateTeacher},bart ,imageWidthTeacher ,imageHeightTeacher);
+
+        // Tegne candy
+
+        bool enterPressed = window.is_key_down(KeyboardKey::ENTER);
+
+        if (enterPressed){ //funker ikke i det hele tatt, får sinnsykt rare posisjoner
+            for (double t = 0.2; t < 2; t += 0.001){
+                candypiece.throwCandy(5,0.57,9.1, t);
+                std::cout << "x position: "<< candypiece.xPositionCandyDouble << std::endl;
+                std::cout << "y position: " << candypiece.yPositionCandyDouble << std::endl;
+
+            }
+
+        }
+        window.draw_image({candypiece.makeCandyXPosInt(), candypiece.makeCandyYPosInt()}, candy1, 150, 150);
+
+
+        // må kun kaste candy når dette skal skje
+
+
+        
 
         
         window.next_frame();

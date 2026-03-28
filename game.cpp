@@ -27,20 +27,17 @@ void Classroom::moveTeacher(TDT4102::AnimationWindow window) //putte dette inn i
 }
 
 
-void Classroom::advance() //får studentene til å rekke opp og ned hånda på tilfeldige tidspunker
+void Classroom::advance(Candy& candy) //får studentene til å rekke opp og ned hånda på tilfeldige tidspunker
 {
     //start en klokke, det er tiden nå
     auto last_frame = std::chrono::steady_clock::now();
     int gameisrunning = 100;
 
-    Candy candy;
 
     while(gameisrunning > 0){// finn ut en condition her
         auto current_frame = std::chrono::steady_clock::now();
         // lagre delta_tid siden forrige frame
         std::chrono::duration<double> delta_time = current_frame - last_frame; //noe med .count() her
-
-        candy.throwCandy(5000, 57, 9.81, delta_time);
 
         for (Student& student : getStudentVector()){ //her må jeg gjøre noe med en referanse tror jeg
             student.changeStatus(delta_time); //endrer status hvis nødvendig

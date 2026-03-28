@@ -24,7 +24,6 @@ Student::Student(
 void Student::changeStatus(std::chrono::duration<double> delta_time) //sjekk om du må ha større grenser på intervallet
 {
     if(status == Status::Idle){ 
-        std::cout << timeToRaisedHand << std::endl;
         if(timeToRaisedHand < 0){
             status = Status::Raised; //når tiden har gått ut, rekk opp hånd
             std::random_device rd; //trekk en ny eksponentialfordeling

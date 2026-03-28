@@ -2,6 +2,7 @@
 #include "AnimationWindow.h"
 #include "students.h"
 #include "game.h"
+#include "candy.h"
 
 //legge til bakgrunnsbildet
 
