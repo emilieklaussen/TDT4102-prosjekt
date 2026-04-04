@@ -1,6 +1,6 @@
 #pragma once
 #include "AnimationWindow.h"
-#include <iostream> //vet ikke om dette er riktig include (må googles)
+#include <iostream> 
 
 // Må ha en klasse med studenter
 

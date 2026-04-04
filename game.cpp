@@ -33,8 +33,6 @@ void Classroom::advance(Candy& candy) //får studentene til å rekke opp og ned 
     auto last_frame = std::chrono::steady_clock::now();
     int gameisrunning = 100;
 
-
-    while(gameisrunning > 0){// finn ut en condition her
         auto current_frame = std::chrono::steady_clock::now();
         // lagre delta_tid siden forrige frame
         std::chrono::duration<double> delta_time = current_frame - last_frame; //noe med .count() her
@@ -46,6 +44,5 @@ void Classroom::advance(Candy& candy) //får studentene til å rekke opp og ned 
         // beveger læreren:
         gameisrunning -= 1;
 
-    } 
 }
 

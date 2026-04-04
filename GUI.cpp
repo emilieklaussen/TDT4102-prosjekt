@@ -119,7 +119,7 @@ void drawpicture(Classroom klasserom) {
         bool leftArrowPressed = window.is_key_down(KeyboardKey::LEFT);
 
 
-        if(rightArrowPressed){ //hadde først while her
+        if(rightArrowPressed){
             teacher.x += 10;
         } 
     
@@ -136,23 +136,22 @@ void drawpicture(Classroom klasserom) {
 
         bool enterPressed = window.is_key_down(KeyboardKey::ENTER);
 
-        if (enterPressed){ //funker ikke i det hele tatt, får sinnsykt rare posisjoner
+        if (enterPressed){ //funker ikke i det hele tatt
             for (double t = 0.2; t < 2; t += 0.001){
                 candypiece.throwCandy(5,0.57,9.1, t);
                 std::cout << "x position: "<< candypiece.xPositionCandyDouble << std::endl;
                 std::cout << "y position: " << candypiece.yPositionCandyDouble << std::endl;
-
+                window.draw_image({candypiece.makeCandyXPosInt(), candypiece.makeCandyYPosInt()}, candy1, 150, 150);
             }
 
         }
-        window.draw_image({candypiece.makeCandyXPosInt(), candypiece.makeCandyYPosInt()}, candy1, 150, 150);
+
 
 
         // må kun kaste candy når dette skal skje
 
 
-        
-
+    
         
         window.next_frame();
     }
