@@ -1,15 +1,21 @@
 #include "candy.h"
 
-Candy::Candy(int cost)
+Candy::Candy(double v0, double teta, double throwTime)
 {
-    price = cost;
+
+    startVelocity = v0;
+
+    angle = teta;
+
+    timeForThrow = throwTime;
+
 }
 
-void Candy::throwCandy(double v0, double teta, double g, int t)
+void Candy::throwCandy(double v0, double teta, double g, int gametime) //gametime er game duration, time for throw er antall tid akkurat da tiden ble kasta
 {
     //at any time t, the projectiles horizontal and vertical position are (når x er origo)
-    xPositionCandyDouble = v0*t*std::cos(teta) ;
-    yPositionCandyDouble = v0*t*std::sin(teta)- g*t*t; //konstanten foran må være skjermlengde, pluss istedenfor minus?
+    xPositionCandyDouble += v0*(gametime - timeForThrow)*std::cos(teta) ;
+    yPositionCandyDouble += v0*(gametime - timeForThrow)*std::sin(teta)- g*(gametime - timeForThrow) * (gametime - timeForThrow); //konstanten foran må være skjermlengde, pluss istedenfor minus?
 }
 
 void Candy::consume()

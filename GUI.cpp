@@ -58,8 +58,6 @@ std::vector<int> studentHeights =
 
 };
 
-//initialiserer en candy (burde absolutt ikke gjøres her)
-Candy candypiece(10);
 
 Teacher teacher;
 
@@ -80,26 +78,48 @@ void drawpicture(Classroom klasserom) {
 
     TDT4102::Image boy("images/bulk-image-crop/girlidle.png");
 
+    auto last_frame = std::chrono::steady_clock::now();
+
+    double total_game_time = 0;
+
 
     while(!window.should_close()) {
+
+        /// TING SOM HANDLER OM TIDSUTVIKLING
+
+        auto current_frame = std::chrono::steady_clock::now();
+
+        std::chrono::duration<double> delta_time = current_frame - last_frame; //tid fra forrige frame 
+
+        last_frame = current_frame;
+
+        total_game_time += delta_time.count();
+
+
+        //std::cout << total_game_time << std::endl;
+        //std::cout << "tid mellom hver loop:"<< delta_time.count() << std::endl;
+
+        // GÅR GJENNOM STUDENTENE OG ENDRER STATUS
+
+        for (Student& student : klasserom.getStudentVector()){ 
+            student.changeStatus(delta_time); 
+        }
+
+
+        // TEGNE MUS OG BAKGRUNNSBILDE
+
+
         TDT4102::Point mouseCoordinates = window.get_mouse_coordinates();
         std::string coordinateText = std::to_string(mouseCoordinates.x) + ", " + std::to_string(mouseCoordinates.y);
         window.draw_text(mouseCoordinates, coordinateText);
-
-        klasserom.advance(candypiece);
 
         TDT4102::Point topLeftCorner {0, 0};
 
 
         window.draw_image(topLeftCorner, backround, imageWidth, imageHeight);
         for (int i = 0; i<klasserom.getStudentVector().size(); i++){
-            //midlertidig posisjon:
-            int x = i*100;
-            int y = i*100;
-            TDT4102::Point position = {x,y};
-            positionVector.push_back(position);
 
-            //logikk for tegning av studenter, denne må utvides til alle folkene, og kan sikkert være en egen funksjon
+            //LOGIKK FOR TEGNING AV STUDENTER
             Student student = klasserom.getStudentVector().at(i);
             if (student.status == Status::Idle){
                 TDT4102::Image boy("images/bulk-image-crop/idlegirl2.png");
@@ -114,7 +134,8 @@ void drawpicture(Classroom klasserom) {
 
             
         }
-        // Tegne og bevege læreren (dette burde også puttes i en funksjon hehe):
+
+        // TEGNE OG BEVEGE LÆREREN:
         bool rightArrowPressed = window.is_key_down(KeyboardKey::RIGHT); //kan hende disse burde være i klassen
         bool leftArrowPressed = window.is_key_down(KeyboardKey::LEFT);
 
@@ -132,19 +153,23 @@ void drawpicture(Classroom klasserom) {
 
         window.draw_image({teacher.x, klasserom.yCoordinateTeacher},bart ,imageWidthTeacher ,imageHeightTeacher);
 
-        // Tegne candy
 
+        // KASTE EN CANDY NÅR ENTER TRYKKES
         bool enterPressed = window.is_key_down(KeyboardKey::ENTER);
 
         if (enterPressed){ //funker ikke i det hele tatt
-            for (double t = 0.2; t < 2; t += 0.001){
-                candypiece.throwCandy(5,0.57,9.1, t);
-                std::cout << "x position: "<< candypiece.xPositionCandyDouble << std::endl;
-                std::cout << "y position: " << candypiece.yPositionCandyDouble << std::endl;
-                window.draw_image({candypiece.makeCandyXPosInt(), candypiece.makeCandyYPosInt()}, candy1, 150, 150);
-            }
+            double throwTime = total_game_time;
 
+        
+
+            klasserom.candiesVector.push_back(new Candy(5, 0.4, throwTime)); //allokerer minne til en candy
         }
+        std::cout << "x position: "<< candypiece.xPositionCandyDouble << std::endl;
+        std::cout << "y position: " << candypiece.yPositionCandyDouble << std::endl;
+        candypiece.throwCandy(5,0.57,9.8, total_game_time);
+
+
+        window.draw_image({candypiece.makeCandyXPosInt(), candypiece.makeCandyYPosInt()}, candy1, 150, 150);
 
 
 

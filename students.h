@@ -26,8 +26,8 @@ class Student{
         TDT4102::Point placement; //plassering
         double eagerness; //rate i eksponensialfordeling
 
-        double timeToHandDown = 50; //time left on handraising
-        double timeToAngryFace = 100; //time left until angry
+        double timeToHandDown = 5; //time left on handraising
+        double timeToAngryFace = 5; //time left until angry
         double timeToRaisedHand;
 
         //get og set funksjoner:

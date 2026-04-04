@@ -12,7 +12,13 @@ struct CandyTrajectory {
 class Candy{
     public:
         // konstruktør
-        Candy(int cost);
+        Candy(double v0, double teta, double throwTime);
+
+        double startVelocity;
+
+        double angle;
+
+        double timeForThrow; //tid for når denne candyen blir kastet
 
         int price;
         int size;
@@ -22,7 +28,6 @@ class Candy{
         
 
         void throwCandy(double v0, double teta, double g, int t);
-        CandyTrajectory throwCandy2(double v0, double teta, double g);
 
         virtual void consume();
 

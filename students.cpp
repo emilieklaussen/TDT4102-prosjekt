@@ -32,10 +32,12 @@ void Student::changeStatus(std::chrono::duration<double> delta_time) //sjekk om 
             timeToRaisedHand = distExp(rd); //ny verdi for samme greie
         }else{
             timeToRaisedHand -= delta_time.count(); //litt usikker på hva .count betyr, bare har sett det, må finne ut
+            //std::cout << "time to raised hand:" << timeToRaisedHand << std::endl;
         }
 
     } else if(status == Status::Raised){
         timeToAngryFace -= delta_time.count();
+        //std::cout << "time to angry face:" << timeToAngryFace << std::endl;
         if (timeToAngryFace < 0){
             status = Status::Unhappy;
             timeToAngryFace = 25;

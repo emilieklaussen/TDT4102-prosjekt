@@ -9,12 +9,19 @@ Classroom::Classroom(int numberOfStudents, std::string level) //initialisere et 
 {
     // pass på at to like studenter ikke sitter ved siden av hverandre
     for (int i = 0; i<numberOfStudents; i++){
-        Student s{0.005,0.01,{1,1}}; //eagerness upper og lower bound, position(som ikke brukes akkurat nå)
+        Student s{0.05,1,{1,1}}; //eagerness upper og lower bound, position(som ikke brukes akkurat nå)
         Classroom::studentsVector.push_back(s);
         //std::cout << studentsVector.at(i) << std::endl; // PRINTER STUDENTENE I CLASSROOM
 
     }
-} 
+}
+Classroom::~Classroom()
+{
+    for(Candy* candy : candiesVector){
+        delete candy;
+
+    }
+}
 
 std::vector<Student> &Classroom::getStudentVector()
 {
@@ -30,19 +37,7 @@ void Classroom::moveTeacher(TDT4102::AnimationWindow window) //putte dette inn i
 void Classroom::advance(Candy& candy) //får studentene til å rekke opp og ned hånda på tilfeldige tidspunker
 {
     //start en klokke, det er tiden nå
-    auto last_frame = std::chrono::steady_clock::now();
-    int gameisrunning = 100;
 
-        auto current_frame = std::chrono::steady_clock::now();
-        // lagre delta_tid siden forrige frame
-        std::chrono::duration<double> delta_time = current_frame - last_frame; //noe med .count() her
-
-        for (Student& student : getStudentVector()){ //her må jeg gjøre noe med en referanse tror jeg
-            student.changeStatus(delta_time); //endrer status hvis nødvendig
-    
-        }
-        // beveger læreren:
-        gameisrunning -= 1;
 
 }
 

@@ -10,10 +10,14 @@
 class Classroom{
     public:
         Classroom(int numberOfStudents, std::string difficulty);
+        ~Classroom();
+
         int numberOfStudents;
         std::string difficulty;
 
         std::vector<Student> studentsVector;
+
+        std::vector<Candy *> candiesVector; //holder pekere til candies
         
         void advance(Candy& candy); //Utvikler klasserommet fram et tidssteg, skal gå gjennom studentene og se om de skal rekke opp hånd
 
