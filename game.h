@@ -10,7 +10,7 @@
 class Classroom{
     public:
         Classroom(int numberOfStudents, std::string difficulty);
-        ~Classroom();
+        ~Classroom(); //fjerner candiesene i candiesVector
 
         int numberOfStudents;
         std::string difficulty;

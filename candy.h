@@ -12,9 +12,11 @@ struct CandyTrajectory {
 class Candy{
     public:
         // konstruktør
-        Candy(double v0, double teta, double throwTime);
+        Candy(double v0, double teta, double throwTime, double startPositionX);
 
         double startVelocity;
+
+        double teacherPositionX;
 
         double angle;
 
@@ -25,9 +27,10 @@ class Candy{
 
         double xPositionCandyDouble = 300;
         double yPositionCandyDouble = 500;
+        double zPositionCandyDouble = 0;
         
 
-        void throwCandy(double v0, double teta, double g, int t);
+        void throwCandy(double v0, double teta, double phi, double g, double t);
 
         virtual void consume();
 

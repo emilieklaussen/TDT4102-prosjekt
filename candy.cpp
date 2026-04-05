@@ -1,6 +1,6 @@
 #include "candy.h"
 
-Candy::Candy(double v0, double teta, double throwTime)
+Candy::Candy(double v0, double teta, double throwTime, double startPositionX)
 {
 
     startVelocity = v0;
@@ -9,13 +9,19 @@ Candy::Candy(double v0, double teta, double throwTime)
 
     timeForThrow = throwTime;
 
+    teacherPositionX = startPositionX;
+
 }
 
-void Candy::throwCandy(double v0, double teta, double g, int gametime) //gametime er game duration, time for throw er antall tid akkurat da tiden ble kasta
+void Candy::throwCandy(double v0, double teta, double phi, double g, double gametime) //gametime er game duration, time for throw er antall tid akkurat da tiden ble kasta
 {
     //at any time t, the projectiles horizontal and vertical position are (når x er origo)
-    xPositionCandyDouble += v0*(gametime - timeForThrow)*std::cos(teta) ;
-    yPositionCandyDouble += v0*(gametime - timeForThrow)*std::sin(teta)- g*(gametime - timeForThrow) * (gametime - timeForThrow); //konstanten foran må være skjermlengde, pluss istedenfor minus?
+
+    xPositionCandyDouble = teacherPositionX + v0*(gametime - timeForThrow)*std::cos(teta)*std::cos(phi);
+    zPositionCandyDouble = v0*(gametime - timeForThrow)*std::cos(teta)*std::sin(phi); 
+
+    yPositionCandyDouble = v0*(gametime - timeForThrow)*std::sin(teta) + g*(gametime - timeForThrow) * (gametime - timeForThrow); //konstanten foran må være skjermlengde, pluss istedenfor minus?
+
 }
 
 void Candy::consume()

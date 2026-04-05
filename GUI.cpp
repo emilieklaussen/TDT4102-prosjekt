@@ -13,8 +13,8 @@ int imageHeight = 750; //disse må fikses så det ikke er whitespace
 int imageWidthStudent = 55; //disse skal variere og ikke være konstante
 int imageHeightStudent = 100;
 
-int imageWidthTeacher = 600;
-int imageHeightTeacher = 600;
+int imageWidthTeacher = 150;
+int imageHeightTeacher = 4*imageWidthTeacher;
 
 //Vektor med lovlige posisjoner for studenter:
 
@@ -60,6 +60,8 @@ std::vector<int> studentHeights =
 
 
 Teacher teacher;
+
+bool enterPressed = false;
 
 
 void drawpicture(Classroom klasserom) {
@@ -151,29 +153,39 @@ void drawpicture(Classroom klasserom) {
 
         TDT4102::Image bart("/Users/emiliekristinnygard/Documents/C++/Prosjekt/images/teacherbetter.png");
 
-        window.draw_image({teacher.x, klasserom.yCoordinateTeacher},bart ,imageWidthTeacher ,imageHeightTeacher);
+        window.draw_image({teacher.x, klasserom.yCoordinateTeacher}, bart , imageWidthTeacher ,imageHeightTeacher);
 
 
         // KASTE EN CANDY NÅR ENTER TRYKKES
-        bool enterPressed = window.is_key_down(KeyboardKey::ENTER);
 
-        if (enterPressed){ //funker ikke i det hele tatt
+        bool lastEnterPress = enterPressed;
+
+        enterPressed = window.is_key_down(KeyboardKey::ENTER);
+
+
+        if(lastEnterPress and not enterPressed){ // kaster når enter ikke lenger er nede (unngår mange candies)
             double throwTime = total_game_time;
+            klasserom.candiesVector.push_back(new Candy(5, 0.4, throwTime, teacher.x)); //allokerer minne til en candy
+        }
+        for(Candy* candy : klasserom.candiesVector){
+            candy->throwCandy(5,0.57, 0.1, 15, total_game_time);
+            double size = static_cast<int>(std::atan(1/(0.66+ candy->zPositionCandyDouble))*70);
+            
+
+            window.draw_image({candy->makeCandyXPosInt(), candy->makeCandyYPosInt()}, candy1, size, size);
+            std::cout << candy->yPositionCandyDouble << std::endl;
+            std::cout << candy->makeCandyYPosInt() << std::endl;
+            //std::cout << total_game_time << std::endl;
+            
+        }
+
 
         
 
-            klasserom.candiesVector.push_back(new Candy(5, 0.4, throwTime)); //allokerer minne til en candy
-        }
-        std::cout << "x position: "<< candypiece.xPositionCandyDouble << std::endl;
-        std::cout << "y position: " << candypiece.yPositionCandyDouble << std::endl;
-        candypiece.throwCandy(5,0.57,9.8, total_game_time);
-
-
-        window.draw_image({candypiece.makeCandyXPosInt(), candypiece.makeCandyYPosInt()}, candy1, 150, 150);
 
 
 
-        // må kun kaste candy når dette skal skje
+
 
 
     
