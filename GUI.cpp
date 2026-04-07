@@ -13,8 +13,8 @@ int imageHeight = 750; //disse må fikses så det ikke er whitespace
 int imageWidthStudent = 55; //disse skal variere og ikke være konstante
 int imageHeightStudent = 100;
 
-int imageWidthTeacher = 150;
-int imageHeightTeacher = 4*imageWidthTeacher;
+int imageWidthTeacher = 120;
+int imageHeightTeacher = static_cast<int>(3.5*imageWidthTeacher);
 
 //Vektor med lovlige posisjoner for studenter:
 
@@ -26,14 +26,14 @@ struct PointDouble{
 };
 
 std::vector<TDT4102::Point> legalPositions = {
-    {420, 195+59-15}, {450, 195+59-15}, {480, 195+59-15}, {508, 195+59-15}, {540, 195+59-15}, {560, 195+59-15},
-    {425, 225-70}, {449, 225-70}, {473, 225-70}, {497, 225-70}, {521, 225-70}, {545, 225-70},
+    {420 + 10, 195}, {450 +2, 195}, {480, 195}, {508, 195}, {540, 195}, {560, 195},
+    {425, 225}, {449, 225}, {473, 225}, {497, 225}, {521, 225}, {545, 225},
     {410, 255}, {439, 255}, {468, 255}, {497, 255}, {526, 255}, {555, 255},
     {390, 290}, {425, 290}, {460, 290}, {495, 290}, {530, 290}, {565, 290},
     {370, 325}, {411, 325}, {452, 325}, {493, 325}, {534, 325}, {575, 325},
     {355, 360}, {402, 360}, {449, 360}, {496, 360}, {543, 360}, {590, 360}
 
-}; //AI generert
+}; //AIgenerert
 
 std::vector<int> studentWitdths = 
 {
@@ -44,20 +44,19 @@ std::vector<int> studentWitdths =
     38, 38, 38, 38, 38, 38, 
     45, 45, 45, 45, 45, 45
  
-}; //AI generert
+}; //AIgenerert
 
 
-std::vector<int> studentHeights = 
+std::vector<int> studentHeights = //burde være 2 av studentWitdths
 {
+    60, 60, 60, 60, 60, 60,
+    60, 60, 60, 60, 60, 60,
     52, 52, 52, 52, 52, 52,
-    63, 63, 63, 63, 63, 63,
-    26, 26, 26, 26, 26, 26,
-    32, 32, 32, 32, 32, 32,
-    38, 38, 38, 38, 38, 38, 
-    45, 45, 45, 45, 45, 45
+    64, 64, 64, 64, 64, 64,
+    76, 76, 76, 76, 76, 76, 
+    90, 90, 90, 90, 90, 90
 
 };
-
 
 Teacher teacher;
 
@@ -137,23 +136,7 @@ void drawpicture(Classroom klasserom) {
             
         }
 
-        // TEGNE OG BEVEGE LÆREREN:
-        bool rightArrowPressed = window.is_key_down(KeyboardKey::RIGHT); //kan hende disse burde være i klassen
-        bool leftArrowPressed = window.is_key_down(KeyboardKey::LEFT);
 
-
-        if(rightArrowPressed){
-            teacher.x += 10;
-        } 
-    
-        if(leftArrowPressed){
-            teacher.x -= 10;
-        }
-
-
-        TDT4102::Image bart("/Users/emiliekristinnygard/Documents/C++/Prosjekt/images/teacherbetter.png");
-
-        window.draw_image({teacher.x, klasserom.yCoordinateTeacher}, bart , imageWidthTeacher ,imageHeightTeacher);
 
 
         // KASTE EN CANDY NÅR ENTER TRYKKES
@@ -162,31 +145,66 @@ void drawpicture(Classroom klasserom) {
 
         enterPressed = window.is_key_down(KeyboardKey::ENTER);
 
+        // BAKGRUNNSREKTANGEL FOR FARTSVISNING:
+        int widthRectangle = 50;
+        int heightRectangle = 100;
+
+        TDT4102::Point positionRectangle = {930,640};
+
+        window.draw_rectangle(positionRectangle, widthRectangle , heightRectangle, TDT4102::Color::black);
+
+        if (enterPressed){ // DENNE ER KUN FOR TEGNING AV REKTANGEL (burde lage funksjon som heter draw speedboks elns)
+            double startSpeed = chargeSpeed(total_game_time, heightRectangle);
+            int startSpeedint = static_cast<int>(startSpeed); //gjør startspeeden til int for tegning av boks
+            window.draw_rectangle(positionRectangle, widthRectangle, startSpeedint, TDT4102::Color::red);
+        }
 
         if(lastEnterPress and not enterPressed){ // kaster når enter ikke lenger er nede (unngår mange candies)
             double throwTime = total_game_time;
-            klasserom.candiesVector.push_back(new Candy(5, 0.4, throwTime, teacher.x)); //allokerer minne til en candy
+            double startSpeed = chargeSpeed(total_game_time, 200); // farten avhenger av hvor lenge man har holdt nede, A er en konstant
+            klasserom.candiesVector.push_back(new Candy(startSpeed, 3, throwTime, teacher.x, teacher.y)); //allokerer minne til en candy
+
+
         }
         for(Candy* candy : klasserom.candiesVector){
-            candy->throwCandy(5,0.57, 0.1, 15, total_game_time);
-            double size = static_cast<int>(std::atan(1/(0.66+ candy->zPositionCandyDouble))*70);
+            candy->throwCandy(candy->startVelocity,3.14156/2-0.1, 0., 50, total_game_time);
+            double size = static_cast<int>(std::atan(1/(0.66+ candy->zPositionCandyDouble*1/12))*70);
             
 
             window.draw_image({candy->makeCandyXPosInt(), candy->makeCandyYPosInt()}, candy1, size, size);
-            std::cout << candy->yPositionCandyDouble << std::endl;
-            std::cout << candy->makeCandyYPosInt() << std::endl;
+            //std::cout << candy->yPositionCandyDouble << std::endl;
+            //std::cout << candy->makeCandyYPosInt() << std::endl;
             //std::cout << total_game_time << std::endl;
             
         }
 
-
         
 
+        // TEGNE OG BEVEGE LÆREREN:
+        bool rightArrowPressed = window.is_key_down(KeyboardKey::RIGHT); //kan hende disse burde være i klassen
+        bool leftArrowPressed = window.is_key_down(KeyboardKey::LEFT);
 
 
+        if(rightArrowPressed){
+            if(teacher.x == imageWidth - imageWidthTeacher){
+                teacher.x += 0;
+            } else {
+                teacher.x += 10;
+            }
+        } 
+    
+        if(leftArrowPressed){
+            if (teacher.x == 0){
+                teacher.x -= 0;
+            } else {
+                teacher.x -= 10;
+            }
+        }
 
 
+        TDT4102::Image bart("/Users/emiliekristinnygard/Documents/C++/Prosjekt/images/teacherbetter.png");
 
+        window.draw_image({teacher.x, klasserom.yCoordinateTeacher}, bart , imageWidthTeacher ,imageHeightTeacher);
 
     
         

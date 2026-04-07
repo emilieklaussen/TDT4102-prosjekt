@@ -40,7 +40,7 @@ void Student::changeStatus(std::chrono::duration<double> delta_time) //sjekk om 
         //std::cout << "time to angry face:" << timeToAngryFace << std::endl;
         if (timeToAngryFace < 0){
             status = Status::Unhappy;
-            timeToAngryFace = 25;
+            timeToAngryFace = 5;
 
         }
 
@@ -48,7 +48,7 @@ void Student::changeStatus(std::chrono::duration<double> delta_time) //sjekk om 
         timeToHandDown -= delta_time.count();
         if (timeToHandDown < 0){
             status = Status::Idle;
-            timeToHandDown = 50; //hadde vært nice å ikke måtte endre overalt
+            timeToHandDown = 5; //hadde vært nice å ikke måtte endre overalt
 
         }
 

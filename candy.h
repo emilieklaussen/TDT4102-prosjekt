@@ -4,21 +4,20 @@
 
 //enum class Preferance{Caramel, Chocolate, Celery, Liqorice};
 
-struct CandyTrajectory {
-    std::vector<int> x;
-    std::vector<int> y;
-};
 
 class Candy{
     public:
         // konstruktør
-        Candy(double v0, double teta, double throwTime, double startPositionX);
+        Candy(double v0, double teta, double throwTime, double startPositionX, double startPositionY);
+
+        double angle;
 
         double startVelocity;
 
         double teacherPositionX;
 
-        double angle;
+        double teacherPositionY;
+
 
         double timeForThrow; //tid for når denne candyen blir kastet
 
@@ -27,8 +26,7 @@ class Candy{
 
         double xPositionCandyDouble = 300;
         double yPositionCandyDouble = 500;
-        double zPositionCandyDouble = 0;
-        
+        double zPositionCandyDouble = 0;        
 
         void throwCandy(double v0, double teta, double phi, double g, double t);
 
@@ -38,6 +36,9 @@ class Candy{
         int makeCandyYPosInt();
 
 };
+
+double chargeSpeed(double t, double A); //gir en fart basert på periodisitet
+
 
 class Celery : public Candy{
     void consume() override;

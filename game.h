@@ -24,7 +24,7 @@ class Classroom{
         std::vector<Student>& getStudentVector();
 
         int xCoordinateTeacher = 500; //denne brukes ikke akkurat nå, men burde nok gjøre det!
-        int yCoordinateTeacher = 300; //denne brukes
+        int yCoordinateTeacher = 270; //denne brukes
     
         void moveTeacher(TDT4102::AnimationWindow window); //denne brukes ikke akkurat nå, men burde nok brukes, dens tilsvarende implementasjon ligger i GUI.h
 
