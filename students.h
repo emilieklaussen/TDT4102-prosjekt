@@ -13,7 +13,8 @@ class Student{
         Student(
             double lowerboundDifficulty,
              double upperboudDifficulty,
-                TDT4102::Point position);        //konstruktør, initilisere posisjon, eagerness, preferance,
+                TDT4102::Point position,
+                    int zPosition);        //konstruktør, initilisere posisjon, eagerness, preferance,
 
 
         bool giveCandy(); //skal gi goderi til student, returnere om det funka, skal endre status fra Raised eller fra unhappy til Idle
@@ -24,6 +25,9 @@ class Student{
 
 
         TDT4102::Point placement; //plassering
+        int placementZ; //plassering av z koordinat
+
+
         double eagerness; //rate i eksponensialfordeling
 
         double timeToHandDown = 5; //time left on handraising
@@ -46,6 +50,7 @@ class Student{
             std::cout << "Time until student will raise hand: " << student.timeToRaisedHand << std::endl;
             std::cout << "Time to angry face: " << student.timeToAngryFace << std::endl;
             std::cout << "Time to hand down: " << student.timeToHandDown << std::endl;
+            std::cout << "Z Position: " << student.placementZ << std::endl;
             return os;
 
         }

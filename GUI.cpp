@@ -25,16 +25,6 @@ struct PointDouble{
     double y;
 };
 
-std::vector<TDT4102::Point> legalPositions = {
-    {420 + 10, 195}, {450 +2, 195}, {480, 195}, {508, 195}, {540, 195}, {560, 195},
-    {425, 225}, {449, 225}, {473, 225}, {497, 225}, {521, 225}, {545, 225},
-    {410, 255}, {439, 255}, {468, 255}, {497, 255}, {526, 255}, {555, 255},
-    {390, 290}, {425, 290}, {460, 290}, {495, 290}, {530, 290}, {565, 290},
-    {370, 325}, {411, 325}, {452, 325}, {493, 325}, {534, 325}, {575, 325},
-    {355, 360}, {402, 360}, {449, 360}, {496, 360}, {543, 360}, {590, 360}
-
-}; //AIgenerert
-
 std::vector<int> studentWitdths = 
 {
     30, 30, 30, 30, 30, 30,
@@ -78,6 +68,7 @@ void drawpicture(Classroom klasserom) {
     man bare hente ut den ferdige posisjonen til hver student*/
 
     TDT4102::Image boy("images/bulk-image-crop/girlidle.png");
+    TDT4102::Image heart("images/Heart.png");
 
     auto last_frame = std::chrono::steady_clock::now();
 
@@ -124,13 +115,13 @@ void drawpicture(Classroom klasserom) {
             Student student = klasserom.getStudentVector().at(i);
             if (student.status == Status::Idle){
                 TDT4102::Image boy("images/bulk-image-crop/idlegirl2.png");
-                window.draw_image(legalPositions.at(i), boy, studentWitdths.at(i), studentHeights.at(i));
+                window.draw_image(student.placement, boy, studentWitdths.at(i), studentHeights.at(i));
             } else if (student.status == Status::Raised){
                 TDT4102::Image boy("images/bulk-image-crop/raisedgirl2.png");
-                window.draw_image(legalPositions.at(i), boy, studentWitdths.at(i), studentHeights.at(i));
+                window.draw_image(student.placement, boy, studentWitdths.at(i), studentHeights.at(i));
             } else if (student.status == Status::Unhappy){
                 TDT4102::Image boy("images/bulk-image-crop/unhappy girl2.png");
-                window.draw_image(legalPositions.at(i), boy, studentWitdths.at(i), studentHeights.at(i));
+                window.draw_image(student.placement, boy, studentWitdths.at(i), studentHeights.at(i));
             }
 
             
@@ -167,19 +158,25 @@ void drawpicture(Classroom klasserom) {
 
         }
         for(Candy* candy : klasserom.candiesVector){
-            candy->throwCandy(candy->startVelocity,3.14156/2-0.1, 0., 50, total_game_time);
-            double size = static_cast<int>(std::atan(1/(0.66+ candy->zPositionCandyDouble*1/12))*70);
+            candy->throwCandy(candy->startVelocity,3.14156/2-0.1, 0., 60, total_game_time);
+            double size = static_cast<int>(std::atan(1/(0.66+ candy->zPositionCandyDouble*1/13))*70); //originalt 0.66
             
 
             window.draw_image({candy->makeCandyXPosInt(), candy->makeCandyYPosInt()}, candy1, size, size);
             //std::cout << candy->yPositionCandyDouble << std::endl;
             //std::cout << candy->makeCandyYPosInt() << std::endl;
             //std::cout << total_game_time << std::endl;
+
+            //SJEKKER OM CANDY HAR KOLLIDERT MED NOEN
+
+            if (klasserom.hasCollided(candy, 400)){
+                std::cout << "gratulerer!!" << std::endl;
+                window.draw_image({100,100}, heart, 100,100);
+            }
             
         }
 
         
-
         // TEGNE OG BEVEGE LÆREREN:
         bool rightArrowPressed = window.is_key_down(KeyboardKey::RIGHT); //kan hende disse burde være i klassen
         bool leftArrowPressed = window.is_key_down(KeyboardKey::LEFT);

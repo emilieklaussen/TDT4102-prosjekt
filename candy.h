@@ -24,9 +24,14 @@ class Candy{
         int price;
         int size;
 
-        double xPositionCandyDouble = 300;
-        double yPositionCandyDouble = 500;
-        double zPositionCandyDouble = 0;        
+        double xPositionCandyDouble = 0;
+        double yPositionCandyDouble = 0;
+        double zPositionCandyDouble = 0;
+
+
+        double landingX;
+        double landingY;
+        double landingZ;
 
         void throwCandy(double v0, double teta, double phi, double g, double t);
 

@@ -5,8 +5,10 @@
 Student::Student(
      double lowerboundDifficulty,
       double upperboudDifficulty,
-        TDT4102::Point position)
+        TDT4102::Point position,
+            int zPosition)
 {
+
     std::random_device rd;
 
     std::uniform_real_distribution<double> distribDiffeager(lowerboundDifficulty,upperboudDifficulty); //fordeling for grensene for lambda
@@ -16,6 +18,7 @@ Student::Student(
     std::exponential_distribution<double> distExp(eagerness); // kan være noe trøbbel her
 
     placement = position;
+    placementZ = zPosition;
 
     timeToRaisedHand = distExp(rd);
 
@@ -40,7 +43,7 @@ void Student::changeStatus(std::chrono::duration<double> delta_time) //sjekk om 
         //std::cout << "time to angry face:" << timeToAngryFace << std::endl;
         if (timeToAngryFace < 0){
             status = Status::Unhappy;
-            timeToAngryFace = 5;
+            timeToAngryFace = 10;
 
         }
 
@@ -48,7 +51,7 @@ void Student::changeStatus(std::chrono::duration<double> delta_time) //sjekk om 
         timeToHandDown -= delta_time.count();
         if (timeToHandDown < 0){
             status = Status::Idle;
-            timeToHandDown = 5; //hadde vært nice å ikke måtte endre overalt
+            timeToHandDown = 10; //hadde vært nice å ikke måtte endre overalt
 
         }
 
