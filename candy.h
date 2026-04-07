@@ -37,6 +37,9 @@ class Candy{
 
 };
 
+bool zAboveFloor(double positionX, double positionY, double positionZ);  //hvis en gitt position med X, Y og Z er under planet vårt returnerer den false, hvis ikke returnerer den true
+
+
 double chargeSpeed(double t, double A); //gir en fart basert på periodisitet
 
 

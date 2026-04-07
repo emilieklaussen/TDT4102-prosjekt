@@ -161,7 +161,7 @@ void drawpicture(Classroom klasserom) {
 
         if(lastEnterPress and not enterPressed){ // kaster når enter ikke lenger er nede (unngår mange candies)
             double throwTime = total_game_time;
-            double startSpeed = chargeSpeed(total_game_time, 200); // farten avhenger av hvor lenge man har holdt nede, A er en konstant
+            double startSpeed = chargeSpeed(total_game_time, 250); // farten avhenger av hvor lenge man har holdt nede, A er en konstant
             klasserom.candiesVector.push_back(new Candy(startSpeed, 3, throwTime, teacher.x, teacher.y)); //allokerer minne til en candy
 
 
