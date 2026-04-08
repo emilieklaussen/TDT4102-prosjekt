@@ -3,6 +3,8 @@
 #include "game.h"
 #include "candy.h"
 #include "teacher.h"
+#include <string>
+#include "widgets/Button.h"
 
 TDT4102::Image candy1("images/candy1.png");
 
@@ -52,6 +54,13 @@ Teacher teacher;
 
 bool enterPressed = false;
 
+void buttonClicked(){
+
+    std::cout << "Dette blir ikke printet" << std::endl;;
+
+}
+
+
 
 void drawpicture(Classroom klasserom) {
     TDT4102::AnimationWindow window;
@@ -73,6 +82,16 @@ void drawpicture(Classroom klasserom) {
     auto last_frame = std::chrono::steady_clock::now();
 
     double total_game_time = 0;
+
+
+    const TDT4102::Point buttonPosition {100, 100};
+    const unsigned int buttonWidth = 100;
+    const unsigned int buttonHeight = 40;
+    const std::string buttonLabel = "Store";
+    TDT4102::Button button {buttonPosition, buttonWidth, buttonHeight, buttonLabel};
+    window.add(button);
+    button.setCallback(buttonClicked);
+
 
 
     while(!window.should_close()) {
