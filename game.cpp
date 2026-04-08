@@ -49,6 +49,10 @@ Classroom::Classroom(int numberOfStudents, std::string level) //initialisere et 
         int genderint = genderChooser(rd);
         int typeint = typeChooser(rd);
 
+        if (genderint == 1 && typeint == 2){
+            typeint = 0;
+        } // siden jeg ikke har noen gutt C
+
         //
         Student s{0.05,0.1,legalPositions.at(i), zPositions.at(i), genders.at(genderint), types.at(typeint)}; //z positions.at(i) gir
         Classroom::studentsVector.push_back(s);
