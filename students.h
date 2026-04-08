@@ -14,7 +14,9 @@ class Student{
             double lowerboundDifficulty,
              double upperboudDifficulty,
                 TDT4102::Point position,
-                    int zPosition);        //konstruktør, initilisere posisjon, eagerness, preferance,
+                    int zPosition,
+                        std::string personGender,
+                            char personType);        //konstruktør, initilisere posisjon, eagerness, preferance,
 
 
         bool gotCandy; //har studenten fått godteri?
@@ -33,6 +35,11 @@ class Student{
         double timeToHandDown = 20; //time left on handraising
         double timeToAngryFace = 20; //time left until angry
         double timeToRaisedHand;
+
+
+        std::string gender; //kan være girl eller boy
+
+        char type; // kan være to typer gutt, tre typer jente
 
 
 
