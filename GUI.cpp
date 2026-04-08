@@ -4,7 +4,6 @@
 #include "candy.h"
 #include "teacher.h"
 
-TDT4102::Image candy1("images/candy1.png");
 
 // konstanter for bildene:
 int imageWidth = 1000; //bakgrunn
@@ -58,6 +57,7 @@ void drawpicture(Classroom klasserom) {
 
     //tegne bakgrunn:
     TDT4102::Image backround("images/Backround.png");
+    TDT4102::Image candy1("images/candy1.png");
 
         // tegne studenter;
 
@@ -112,20 +112,34 @@ void drawpicture(Classroom klasserom) {
         }
 
         for (int i = 0; i<klasserom.studentsVector.size(); i++){
+            Student& student = klasserom.studentsVector.at(i); //her var det ikke referanse tidligere
+            Status status = student.status; 
+            std::string statusstring;
 
-            //LOGIKK FOR TEGNING AV STUDENTER
-            Student student = klasserom.studentsVector.at(i);
             if (student.status == Status::Idle){
-                TDT4102::Image boy("images/bulk-image-crop/idlegirl2.png");
-                window.draw_image(student.placement, boy, studentWitdths.at(i), studentHeights.at(i));
+                statusstring = "idle";
+
             } else if (student.status == Status::Raised){
-                TDT4102::Image boy("images/bulk-image-crop/raisedgirl2.png");
-                window.draw_image(student.placement, boy, studentWitdths.at(i), studentHeights.at(i));
+                statusstring = "raised";
+
+
             } else if (student.status == Status::Unhappy){
-                TDT4102::Image boy("images/bulk-image-crop/unhappy girl2.png");
-                window.draw_image(student.placement, boy, studentWitdths.at(i), studentHeights.at(i));
+                statusstring = "angry";
+
             }
 
+            std::string gender = student.gender;
+            char type = student.type; //husk at du ikke har en C gutt, disse kan være tomme stoler?
+
+            if(gender == "boy" and type == 'C'){
+                //Do nothing, får forhåpentligvis noen tomme plasser av å gjøre dette (men som kanskje likevel har en status, så må faktisk tegne noen her, hvis ikke kan man kaste godteri til lufta)
+
+            } else{
+                TDT4102::Image persondrawn("images/bulk-image-crop/"+gender+type+statusstring+".png");
+
+                window.draw_image(student.placement, persondrawn, studentWitdths.at(i), studentHeights.at(i));
+
+            }
             
         }
 

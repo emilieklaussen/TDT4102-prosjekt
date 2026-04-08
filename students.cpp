@@ -6,8 +6,14 @@ Student::Student(
      double lowerboundDifficulty,
       double upperboudDifficulty,
         TDT4102::Point position,
-            int zPosition)
+            int zPosition,
+            std::string personGender,
+                char personType
+        )
 {
+    gender = personGender;
+
+    type = personType;
 
     std::random_device rd;
 
