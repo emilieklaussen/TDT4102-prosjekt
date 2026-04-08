@@ -41,6 +41,8 @@ class Student{
 
         char type; // kan være to typer gutt, tre typer jente
 
+    
+
 
 
 

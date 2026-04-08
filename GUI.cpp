@@ -74,6 +74,8 @@ void drawpicture(Classroom klasserom) {
 
     double total_game_time = 0;
 
+    double heart_timer = 0;
+
 
     while(!window.should_close()) {
 
@@ -171,6 +173,8 @@ void drawpicture(Classroom klasserom) {
 
         }
 
+
+
         for(int i = 0; i<klasserom.candiesVector.size(); i++){
             Candy* candy = klasserom.candiesVector.at(i);
             candy->throwCandy(candy->startVelocity,3.14156/2-0.1, 0., 60, total_game_time);
@@ -178,7 +182,7 @@ void drawpicture(Classroom klasserom) {
 
             if (klasserom.hasCollided(candy, 50)){ // candy er en peker, men funksjonen har ikke koordinatene til candiet
                 std::cout << "gratulerer!!" << std::endl;
-                window.draw_image({100,100}, heart, 100,100);
+                heart_timer = 5;
             }
 
             bool aboveFloor = zAboveFloor(candy->xPositionCandyDouble, candy->yPositionCandyDouble, candy->zPositionCandyDouble);
@@ -196,7 +200,11 @@ void drawpicture(Classroom klasserom) {
             
         }
 
-
+        // Handle heart showing
+        if (heart_timer > 0){
+            heart_timer-= delta_time.count();
+            window.draw_image({100,100}, heart, 100,100);
+        }
 
         
         // TEGNE OG BEVEGE LÆREREN:
