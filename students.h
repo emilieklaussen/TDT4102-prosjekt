@@ -17,7 +17,7 @@ class Student{
                     int zPosition);        //konstruktør, initilisere posisjon, eagerness, preferance,
 
 
-        bool gotCandy = false; //har studenten fått godteri?
+        bool gotCandy; //har studenten fått godteri?
 
         Status status = Status::Idle;  //status skal starte som idle
 
@@ -33,11 +33,6 @@ class Student{
         double timeToHandDown = 20; //time left on handraising
         double timeToAngryFace = 20; //time left until angry
         double timeToRaisedHand;
-
-        //get og set funksjoner:
-
-        Status& getStatus(); //gir statusen til studenten
-        double& getTimeToHandDown();
 
 
 

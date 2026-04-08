@@ -28,7 +28,7 @@ void Student::changeStatus(std::chrono::duration<double> delta_time) //sjekk om 
 {
     if(status == Status::Idle){ 
         if(gotCandy){
-            
+            // DO NOTHING
         }
         else{
             if(timeToRaisedHand < 0){
@@ -63,9 +63,4 @@ void Student::changeStatus(std::chrono::duration<double> delta_time) //sjekk om 
     }
    
     //basert på godteri
-}
-
-Status& Student::getStatus() //akkurat nå er denne unødvendig fordi status er en public medlemsvariabel, men den blir brukt 1 gang
-{
-    return status;
 }

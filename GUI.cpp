@@ -91,12 +91,6 @@ void drawpicture(Classroom klasserom) {
         //std::cout << total_game_time << std::endl;
         //std::cout << "tid mellom hver loop:"<< delta_time.count() << std::endl;
 
-        // GÅR GJENNOM STUDENTENE OG ENDRER STATUS
-
-        for (Student& student : klasserom.getStudentVector()){ 
-            student.changeStatus(delta_time); 
-        }
-
 
         // TEGNE MUS OG BAKGRUNNSBILDE
 
@@ -106,9 +100,17 @@ void drawpicture(Classroom klasserom) {
         window.draw_text(mouseCoordinates, coordinateText);
 
         TDT4102::Point topLeftCorner {0, 0};
-
-
         window.draw_image(topLeftCorner, backround, imageWidth, imageHeight);
+
+        // KJØPE NYE CANDIES
+
+
+        // GÅR GJENNOM STUDENTENE OG ENDRER STATUS
+
+        for (Student& student : klasserom.studentsVector){ 
+            student.changeStatus(delta_time); 
+        }
+
         for (int i = 0; i<klasserom.studentsVector.size(); i++){
 
             //LOGIKK FOR TEGNING AV STUDENTER
@@ -126,8 +128,6 @@ void drawpicture(Classroom klasserom) {
 
             
         }
-
-
 
 
         // KASTE EN CANDY NÅR ENTER TRYKKES
@@ -162,7 +162,7 @@ void drawpicture(Classroom klasserom) {
             candy->throwCandy(candy->startVelocity,3.14156/2-0.1, 0., 60, total_game_time);
             double size = static_cast<int>(std::atan(1/(0.66+ candy->zPositionCandyDouble*1/13))*70); //originalt 0.66
 
-            if (klasserom.hasCollided(candy, 100)){ // candy er en peker, men funksjonen har ikke koordinatene til candiet
+            if (klasserom.hasCollided(candy, 50)){ // candy er en peker, men funksjonen har ikke koordinatene til candiet
                 std::cout << "gratulerer!!" << std::endl;
                 window.draw_image({100,100}, heart, 100,100);
             }
@@ -210,6 +210,8 @@ void drawpicture(Classroom klasserom) {
         TDT4102::Image bart("/Users/emiliekristinnygard/Documents/C++/Prosjekt/images/teacherbetter.png");
 
         window.draw_image({teacher.x, klasserom.yCoordinateTeacher}, bart , imageWidthTeacher ,imageHeightTeacher);
+
+
 
     
         

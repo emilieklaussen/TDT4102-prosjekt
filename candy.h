@@ -43,21 +43,7 @@ bool zAboveFloor(double positionX, double positionY, double positionZ);  //hvis 
 
 double chargeSpeed(double t, double A); //gir en fart basert på periodisitet
 
-
-class Celery : public Candy{
-    void consume() override;
-
-};
-
-class Caramel : public Candy{
-    void consume() override;
-
-};
-
-class Liqorice : public Candy{
+class Carrot : public Candy{
     void consume() override;
 };
 
-class Chocolate : public Candy{
-    void consume() override;
-};

@@ -64,20 +64,21 @@ void Classroom::moveTeacher(TDT4102::AnimationWindow window) //brukes ikke??
 
 bool Classroom::hasCollided(Candy* &candy, int uncertainty) //ta inn en candy eller en peker til en candy, tenk på referanse også
 {
-    bool zPositionTrue = false;
-    bool xPositionTrue = false;
-    bool yPositionTrue = false;
-    bool raisedTrue = false;
-    bool allTrue = false;
-
+  
     for (int i = 0; i< studentsVector.size(); i++){
 
-        Student student = studentsVector.at(i);
+        bool zPositionTrue = false;
+        bool xPositionTrue = false;
+        bool yPositionTrue = false;
+        bool raisedTrue = false;
+        bool allTrue = false;
+
+        Student& student = studentsVector.at(i);
         auto& [xStudent,yStudent] = student.placement;
 
         raisedTrue = (student.status == Status::Raised) or (student.status == Status::Unhappy); //den kan få godteri hvis sur eller hånd oppe
 
-        if((student.placementZ - uncertainty/2 < candy->zPositionCandyDouble) && (candy->zPositionCandyDouble< student.placementZ + uncertainty/2)){ // z-aksen må ha en annen usikkerhet
+        if((student.placementZ - uncertainty/7 < candy->zPositionCandyDouble) && (candy->zPositionCandyDouble< student.placementZ + uncertainty/7)){ // z-aksen må ha en annen usikkerhet
             zPositionTrue = true; //hvis betingelsen er sann setter den boolen som true
 
         };
@@ -86,7 +87,7 @@ bool Classroom::hasCollided(Candy* &candy, int uncertainty) //ta inn en candy el
 
         };
 
-        if((yStudent - uncertainty*2 < candy->yPositionCandyDouble) && (candy->yPositionCandyDouble < yStudent + uncertainty*2)){
+        if((yStudent - uncertainty < candy->yPositionCandyDouble) && (candy->yPositionCandyDouble < yStudent + uncertainty*2)){
             yPositionTrue = true;
 
         }
@@ -97,25 +98,19 @@ bool Classroom::hasCollided(Candy* &candy, int uncertainty) //ta inn en candy el
 */
 
     // HER SKAL FUNKSJONEN ENDRE STATUSEN TIL STUDENTEN DERSOM DEN TOK IMOT ET GODTERI:
-    allTrue = zPositionTrue && xPositionTrue && yPositionTrue && raisedTrue;
+        allTrue = zPositionTrue && xPositionTrue && yPositionTrue && raisedTrue;
 
-    if(allTrue){
-        allTrue = true;
-        std::cout << "nå skal status endres" << std::endl;
-        student.status = Status::Idle; 
+        if(allTrue){
+            std::cout << "nå skal status endres" << std::endl;
+            student.status = Status::Idle; //denne endres på
+            student.gotCandy = true;
+            return true; //derfor må jeg ha med denne så det forsatt skal fungere å få hjerte
+        }
+
     }
 
+    return false;
 
-    }
-    std::cout << "zPositionTrue: " << zPositionTrue << std::endl;
-    std::cout << "xPositionTrue: " << xPositionTrue << std::endl;
-    std::cout << "yPositionTrue: " << yPositionTrue << std::endl;
-    std::cout << "raisedTrue: " << raisedTrue << std::endl;
-
-    std::cout << "\thvis jeg traff skal denne bli 1: " << allTrue << "\n" << std::endl;
-
-    // RETURNERER OM GODTERIET TRAFF SOM EN BOOL
-    return allTrue;
 }
 
 
