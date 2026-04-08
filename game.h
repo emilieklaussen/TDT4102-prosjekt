@@ -29,7 +29,7 @@ class Classroom{
     
         void moveTeacher(TDT4102::AnimationWindow window); //denne brukes ikke akkurat nå tror jeg
 
-        bool hasCollided(Candy* candy, int uncertainty);  //burde nok være i klasserom klassen
+        bool hasCollided(Candy* &candy, int uncertainty); 
         
 
 };

@@ -28,25 +28,8 @@ void Candy::throwCandy(double v0, double teta, double phi, double g, double game
     xPositionCandyDouble = teacherPositionX + v0*(gametime - timeForThrow)*std::cos(teta)*std::sin(phi);
     zPositionCandyDouble = v0*(gametime - timeForThrow)*std::cos(teta)*std::cos(phi)/2; 
     yPositionCandyDouble = teacherPositionY + 350 - v0*(gametime - timeForThrow)*std::sin(teta) + g*(gametime - timeForThrow) * (gametime - timeForThrow); //konstanten foran må være skjermlengde, pluss istedenfor minus?
+}
 
-    bool aboveFloor = zAboveFloor(xPositionCandyDouble, yPositionCandyDouble, zPositionCandyDouble);
-
-    /*
-    std::cout << "Y: " << yPositionCandyDouble << std::endl;
-    std::cout << "X: " << xPositionCandyDouble << std::endl;
-    std::cout << "Z: " <<zPositionCandyDouble << std::endl;*/
-
-    landingZ = zPositionCandyDouble;
-    landingX = xPositionCandyDouble; //
-    landingY = yPositionCandyDouble;
-
-    if (not aboveFloor){ //altså hvis under gulvet
-
-            xPositionCandyDouble = 1000001;
-            zPositionCandyDouble = 1000001;
-            yPositionCandyDouble = 1000001;
-        }
-    }
 
 void Candy::consume()
 {

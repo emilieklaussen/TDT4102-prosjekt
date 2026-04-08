@@ -29,10 +29,6 @@ class Candy{
         double zPositionCandyDouble = 0;
 
 
-        double landingX;
-        double landingY;
-        double landingZ;
-
         void throwCandy(double v0, double teta, double phi, double g, double t);
 
         virtual void consume();

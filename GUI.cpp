@@ -109,10 +109,10 @@ void drawpicture(Classroom klasserom) {
 
 
         window.draw_image(topLeftCorner, backround, imageWidth, imageHeight);
-        for (int i = 0; i<klasserom.getStudentVector().size(); i++){
+        for (int i = 0; i<klasserom.studentsVector.size(); i++){
 
             //LOGIKK FOR TEGNING AV STUDENTER
-            Student student = klasserom.getStudentVector().at(i);
+            Student student = klasserom.studentsVector.at(i);
             if (student.status == Status::Idle){
                 TDT4102::Image boy("images/bulk-image-crop/idlegirl2.png");
                 window.draw_image(student.placement, boy, studentWitdths.at(i), studentHeights.at(i));
@@ -155,12 +155,23 @@ void drawpicture(Classroom klasserom) {
             double startSpeed = chargeSpeed(total_game_time, 250); // farten avhenger av hvor lenge man har holdt nede, A er en konstant
             klasserom.candiesVector.push_back(new Candy(startSpeed, 3, throwTime, teacher.x, teacher.y)); //allokerer minne til en candy
 
-
         }
-        for(Candy* candy : klasserom.candiesVector){
+
+        for(int i = 0; i<klasserom.candiesVector.size(); i++){
+            Candy* candy = klasserom.candiesVector.at(i);
             candy->throwCandy(candy->startVelocity,3.14156/2-0.1, 0., 60, total_game_time);
             double size = static_cast<int>(std::atan(1/(0.66+ candy->zPositionCandyDouble*1/13))*70); //originalt 0.66
-            
+
+            if (klasserom.hasCollided(candy, 100)){ // candy er en peker, men funksjonen har ikke koordinatene til candiet
+                std::cout << "gratulerer!!" << std::endl;
+                window.draw_image({100,100}, heart, 100,100);
+            }
+
+            bool aboveFloor = zAboveFloor(candy->xPositionCandyDouble, candy->yPositionCandyDouble, candy->zPositionCandyDouble);
+            if (!aboveFloor){
+                delete candy;
+                klasserom.candiesVector.erase(klasserom.candiesVector.begin() + i);
+            }
 
             window.draw_image({candy->makeCandyXPosInt(), candy->makeCandyYPosInt()}, candy1, size, size);
             //std::cout << candy->yPositionCandyDouble << std::endl;
@@ -168,13 +179,10 @@ void drawpicture(Classroom klasserom) {
             //std::cout << total_game_time << std::endl;
 
             //SJEKKER OM CANDY HAR KOLLIDERT MED NOEN
-
-            if (klasserom.hasCollided(candy, 400)){
-                std::cout << "gratulerer!!" << std::endl;
-                window.draw_image({100,100}, heart, 100,100);
-            }
             
         }
+
+
 
         
         // TEGNE OG BEVEGE LÆREREN:

@@ -36,12 +36,13 @@ Classroom::Classroom(int numberOfStudents, std::string level) //initialisere et 
     fillZPositions(zPositions); //burde absolutt ikke gjøres i konstruktøren
     // pass på at to like studenter ikke sitter ved siden av hverandre
     for (int i = 0; i<numberOfStudents; i++){
-        Student s{0.005,0.01,legalPositions.at(i), zPositions.at(i)}; //z positions.at(i) gir
+        Student s{0.05,0.1,legalPositions.at(i), zPositions.at(i)}; //z positions.at(i) gir
         Classroom::studentsVector.push_back(s);
         //std::cout << studentsVector.at(i) << std::endl; // PRINTER STUDENTENE I CLASSROOM
 
     }
 }
+
 Classroom::~Classroom()
 {
     for(Candy* candy : candiesVector){
@@ -49,6 +50,7 @@ Classroom::~Classroom()
 
     }
 }
+
 
 std::vector<Student> &Classroom::getStudentVector()
 {
@@ -60,50 +62,60 @@ void Classroom::moveTeacher(TDT4102::AnimationWindow window) //brukes ikke??
 
 }
 
-bool Classroom::hasCollided(Candy* candy, int uncertainty) //ta inn en candy eller en peker til en candy, tenk på referanse også
+bool Classroom::hasCollided(Candy* &candy, int uncertainty) //ta inn en candy eller en peker til en candy, tenk på referanse også
 {
     bool zPositionTrue = false;
     bool xPositionTrue = false;
     bool yPositionTrue = false;
     bool raisedTrue = false;
+    bool allTrue = false;
 
     for (int i = 0; i< studentsVector.size(); i++){
 
         Student student = studentsVector.at(i);
         auto& [xStudent,yStudent] = student.placement;
 
-        raisedTrue = student.status == Status::Raised or student.status == Status::Unhappy; //den kan få godteri hvis sur eller hånd oppe
+        raisedTrue = (student.status == Status::Raised) or (student.status == Status::Unhappy); //den kan få godteri hvis sur eller hånd oppe
 
-        if(student.placementZ - uncertainty/7 < candy->landingZ and candy->landingZ < student.placementZ + uncertainty/7){ // z-aksen må ha en annen usikkerhet
-            zPositionTrue = true;
+        if((student.placementZ - uncertainty/2 < candy->zPositionCandyDouble) && (candy->zPositionCandyDouble< student.placementZ + uncertainty/2)){ // z-aksen må ha en annen usikkerhet
+            zPositionTrue = true; //hvis betingelsen er sann setter den boolen som true
 
         };
-        if(xStudent - uncertainty < candy->landingX and candy->landingX < xStudent + uncertainty){
+        if((xStudent - uncertainty < candy->xPositionCandyDouble) && (candy->xPositionCandyDouble < xStudent + uncertainty)){
             xPositionTrue = true;
 
         };
 
-        if(yStudent - uncertainty*2 < candy->landingY and candy->landingY < yStudent + uncertainty*2){
+        if((yStudent - uncertainty*2 < candy->yPositionCandyDouble) && (candy->yPositionCandyDouble < yStudent + uncertainty*2)){
             yPositionTrue = true;
 
         }
 
-    std::cout <<"Z student: "<< student.placementZ << " Z candy: " << candy->landingZ << std::endl;
-    std::cout <<"X student: "<< xStudent << " X candy: " << candy->landingX << std::endl;
-    std::cout <<"Y student: "<< yStudent << " Y candy: " << candy->landingY << std::endl;
+    /*    std::cout <<"Z student: "<< student.placementZ << " Z candy: " << candy->zPositionCandyDouble << std::endl;
+    std::cout <<"X student: "<< xStudent << " X candy: " << candy->xPositionCandyDouble << std::endl;
+    std::cout <<"Y student: "<< yStudent << " Y candy: " << candy->yPositionCandyDouble << std::endl;
+*/
 
+    // HER SKAL FUNKSJONEN ENDRE STATUSEN TIL STUDENTEN DERSOM DEN TOK IMOT ET GODTERI:
+    allTrue = zPositionTrue && xPositionTrue && yPositionTrue && raisedTrue;
+
+    if(allTrue){
+        allTrue = true;
+        std::cout << "nå skal status endres" << std::endl;
+        student.status = Status::Idle; 
+    }
+
+
+    }
     std::cout << "zPositionTrue: " << zPositionTrue << std::endl;
     std::cout << "xPositionTrue: " << xPositionTrue << std::endl;
     std::cout << "yPositionTrue: " << yPositionTrue << std::endl;
     std::cout << "raisedTrue: " << raisedTrue << std::endl;
 
+    std::cout << "\thvis jeg traff skal denne bli 1: " << allTrue << "\n" << std::endl;
 
-    }
-    if (raisedTrue and zPositionTrue and yPositionTrue and xPositionTrue){
-        return true;
-    } else {
-        return false;
-    }
+    // RETURNERER OM GODTERIET TRAFF SOM EN BOOL
+    return allTrue;
 }
 
 
