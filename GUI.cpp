@@ -28,21 +28,21 @@ std::vector<int> studentWitdths =
 {
     30, 30, 30, 30, 30, 30,
     32, 32, 32, 32, 32, 32,
-    26, 26, 26, 26, 26, 26,
-    32, 32, 32, 32, 32, 32,
-    38, 38, 38, 38, 38, 38, 
+    36, 36, 36, 36, 36, 36,
+    48, 41, 42, 44, 44, 44,
+    48, 42, 42, 44, 46, 46, 
     45, 45, 45, 45, 45, 45
  
-}; //AIgenerert
+};
 
 
 std::vector<int> studentHeights = //burde være 2 av studentWitdths
 {
     60, 60, 60, 60, 60, 60,
     60, 60, 60, 60, 60, 60,
-    52, 52, 52, 52, 52, 52,
-    64, 64, 64, 64, 64, 64,
-    76, 76, 76, 76, 76, 76, 
+    72, 72, 72, 72, 72, 72,
+    96, 82, 84, 88, 88, 88,
+    96, 84, 84, 84, 84, 84, 
     90, 90, 90, 90, 90, 90
 
 };
@@ -96,7 +96,7 @@ void drawpicture(Classroom klasserom) {
 
 
         TDT4102::Point mouseCoordinates = window.get_mouse_coordinates();
-        std::string coordinateText = std::to_string(mouseCoordinates.x) + ", " + std::to_string(mouseCoordinates.y);
+        std::string coordinateText = "    " + std::to_string(mouseCoordinates.x) + ", " + std::to_string(mouseCoordinates.y);
         window.draw_text(mouseCoordinates, coordinateText);
 
         TDT4102::Point topLeftCorner {0, 0};
@@ -158,10 +158,10 @@ void drawpicture(Classroom klasserom) {
 
         window.draw_rectangle(positionRectangle, widthRectangle , heightRectangle, TDT4102::Color::black);
 
-        if (enterPressed){ // DENNE ER KUN FOR TEGNING AV REKTANGEL (burde lage funksjon som heter draw speedboks elns)
+        if (enterPressed){ 
             double startSpeed = chargeSpeed(total_game_time, heightRectangle);
             int startSpeedint = static_cast<int>(startSpeed); //gjør startspeeden til int for tegning av boks
-            window.draw_rectangle(positionRectangle, widthRectangle, startSpeedint, TDT4102::Color::red);
+            window.draw_rectangle(positionRectangle, widthRectangle, - startSpeedint, TDT4102::Color::red);
         }
 
         if(lastEnterPress and not enterPressed){ // kaster når enter ikke lenger er nede (unngår mange candies)
