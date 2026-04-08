@@ -7,6 +7,9 @@
 //vektor med student, velger tilfeldige tall, sjekker eagerness, over eller under tallet
 //finne en bra statisktisk fordeling
 
+void fillZPositions(std::vector<int> &zPosition);
+
+
 class Classroom{
     public:
         Classroom(int numberOfStudents, std::string difficulty);
@@ -15,11 +18,9 @@ class Classroom{
         int numberOfStudents;
         std::string difficulty;
 
-        std::vector<Student> studentsVector;
+        std::vector<Student> studentsVector; //en vektor som holder masse elever
 
         std::vector<Candy *> candiesVector; //holder pekere til candies
-        
-        void advance(Candy& candy); //Utvikler klasserommet fram et tidssteg, skal gå gjennom studentene og se om de skal rekke opp hånd
 
         std::vector<Student>& getStudentVector();
 
@@ -28,9 +29,7 @@ class Classroom{
     
         void moveTeacher(TDT4102::AnimationWindow window); //denne brukes ikke akkurat nå tror jeg
 
-        void CheckCollision(){
-    
-        }
+        bool hasCollided(Candy* &candy, int uncertainty); 
         
 
 };

@@ -9,7 +9,7 @@ int main() {
 
     //Teste classroom:, nyttig å lage en operator for å kunne printe studenter
 
-    Classroom klasserom1(6, "lett");
+    Classroom klasserom1(36, "lett");
     //
 
     //drawpicture burde ta inn et klasserom

@@ -25,16 +25,6 @@ struct PointDouble{
     double y;
 };
 
-std::vector<TDT4102::Point> legalPositions = {
-    {420 + 10, 195}, {450 +2, 195}, {480, 195}, {508, 195}, {540, 195}, {560, 195},
-    {425, 225}, {449, 225}, {473, 225}, {497, 225}, {521, 225}, {545, 225},
-    {410, 255}, {439, 255}, {468, 255}, {497, 255}, {526, 255}, {555, 255},
-    {390, 290}, {425, 290}, {460, 290}, {495, 290}, {530, 290}, {565, 290},
-    {370, 325}, {411, 325}, {452, 325}, {493, 325}, {534, 325}, {575, 325},
-    {355, 360}, {402, 360}, {449, 360}, {496, 360}, {543, 360}, {590, 360}
-
-}; //AIgenerert
-
 std::vector<int> studentWitdths = 
 {
     30, 30, 30, 30, 30, 30,
@@ -78,6 +68,7 @@ void drawpicture(Classroom klasserom) {
     man bare hente ut den ferdige posisjonen til hver student*/
 
     TDT4102::Image boy("images/bulk-image-crop/girlidle.png");
+    TDT4102::Image heart("images/Heart.png");
 
     auto last_frame = std::chrono::steady_clock::now();
 
@@ -100,12 +91,6 @@ void drawpicture(Classroom klasserom) {
         //std::cout << total_game_time << std::endl;
         //std::cout << "tid mellom hver loop:"<< delta_time.count() << std::endl;
 
-        // GÅR GJENNOM STUDENTENE OG ENDRER STATUS
-
-        for (Student& student : klasserom.getStudentVector()){ 
-            student.changeStatus(delta_time); 
-        }
-
 
         // TEGNE MUS OG BAKGRUNNSBILDE
 
@@ -115,28 +100,34 @@ void drawpicture(Classroom klasserom) {
         window.draw_text(mouseCoordinates, coordinateText);
 
         TDT4102::Point topLeftCorner {0, 0};
-
-
         window.draw_image(topLeftCorner, backround, imageWidth, imageHeight);
-        for (int i = 0; i<klasserom.getStudentVector().size(); i++){
+
+        // KJØPE NYE CANDIES
+
+
+        // GÅR GJENNOM STUDENTENE OG ENDRER STATUS
+
+        for (Student& student : klasserom.studentsVector){ 
+            student.changeStatus(delta_time); 
+        }
+
+        for (int i = 0; i<klasserom.studentsVector.size(); i++){
 
             //LOGIKK FOR TEGNING AV STUDENTER
-            Student student = klasserom.getStudentVector().at(i);
+            Student student = klasserom.studentsVector.at(i);
             if (student.status == Status::Idle){
                 TDT4102::Image boy("images/bulk-image-crop/idlegirl2.png");
-                window.draw_image(legalPositions.at(i), boy, studentWitdths.at(i), studentHeights.at(i));
+                window.draw_image(student.placement, boy, studentWitdths.at(i), studentHeights.at(i));
             } else if (student.status == Status::Raised){
                 TDT4102::Image boy("images/bulk-image-crop/raisedgirl2.png");
-                window.draw_image(legalPositions.at(i), boy, studentWitdths.at(i), studentHeights.at(i));
+                window.draw_image(student.placement, boy, studentWitdths.at(i), studentHeights.at(i));
             } else if (student.status == Status::Unhappy){
                 TDT4102::Image boy("images/bulk-image-crop/unhappy girl2.png");
-                window.draw_image(legalPositions.at(i), boy, studentWitdths.at(i), studentHeights.at(i));
+                window.draw_image(student.placement, boy, studentWitdths.at(i), studentHeights.at(i));
             }
 
             
         }
-
-
 
 
         // KASTE EN CANDY NÅR ENTER TRYKKES
@@ -164,22 +155,36 @@ void drawpicture(Classroom klasserom) {
             double startSpeed = chargeSpeed(total_game_time, 250); // farten avhenger av hvor lenge man har holdt nede, A er en konstant
             klasserom.candiesVector.push_back(new Candy(startSpeed, 3, throwTime, teacher.x, teacher.y)); //allokerer minne til en candy
 
-
         }
-        for(Candy* candy : klasserom.candiesVector){
-            candy->throwCandy(candy->startVelocity,3.14156/2-0.1, 0., 50, total_game_time);
-            double size = static_cast<int>(std::atan(1/(0.66+ candy->zPositionCandyDouble*1/12))*70);
-            
+
+        for(int i = 0; i<klasserom.candiesVector.size(); i++){
+            Candy* candy = klasserom.candiesVector.at(i);
+            candy->throwCandy(candy->startVelocity,3.14156/2-0.1, 0., 60, total_game_time);
+            double size = static_cast<int>(std::atan(1/(0.66+ candy->zPositionCandyDouble*1/13))*70); //originalt 0.66
+
+            if (klasserom.hasCollided(candy, 50)){ // candy er en peker, men funksjonen har ikke koordinatene til candiet
+                std::cout << "gratulerer!!" << std::endl;
+                window.draw_image({100,100}, heart, 100,100);
+            }
+
+            bool aboveFloor = zAboveFloor(candy->xPositionCandyDouble, candy->yPositionCandyDouble, candy->zPositionCandyDouble);
+            if (!aboveFloor){
+                delete candy;
+                klasserom.candiesVector.erase(klasserom.candiesVector.begin() + i);
+            }
 
             window.draw_image({candy->makeCandyXPosInt(), candy->makeCandyYPosInt()}, candy1, size, size);
             //std::cout << candy->yPositionCandyDouble << std::endl;
             //std::cout << candy->makeCandyYPosInt() << std::endl;
             //std::cout << total_game_time << std::endl;
+
+            //SJEKKER OM CANDY HAR KOLLIDERT MED NOEN
             
         }
 
-        
 
+
+        
         // TEGNE OG BEVEGE LÆREREN:
         bool rightArrowPressed = window.is_key_down(KeyboardKey::RIGHT); //kan hende disse burde være i klassen
         bool leftArrowPressed = window.is_key_down(KeyboardKey::LEFT);
@@ -205,6 +210,8 @@ void drawpicture(Classroom klasserom) {
         TDT4102::Image bart("/Users/emiliekristinnygard/Documents/C++/Prosjekt/images/teacherbetter.png");
 
         window.draw_image({teacher.x, klasserom.yCoordinateTeacher}, bart , imageWidthTeacher ,imageHeightTeacher);
+
+
 
     
         
