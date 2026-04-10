@@ -3,11 +3,16 @@
 #include "candy.h"
 #include <vector>
 #include <string>
+#include <random>
+#include <fstream>
+
 
 //vektor med student, velger tilfeldige tall, sjekker eagerness, over eller under tallet
 //finne en bra statisktisk fordeling
 
 void fillZPositions(std::vector<int> &zPosition);
+
+int readPointsFile();
 
 
 class Classroom{
@@ -16,6 +21,10 @@ class Classroom{
         ~Classroom(); //fjerner candiesene i candiesVector
 
         int numberOfStudents;
+
+        int pointCount;
+
+
         std::string difficulty;
 
         std::vector<Student> studentsVector; //en vektor som holder masse elever

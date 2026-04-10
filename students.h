@@ -4,7 +4,7 @@
 
 // Må ha en klasse med studenter
 
-enum class Status{Raised, Idle, Unhappy};
+enum class Status{Raised, Idle, Unhappy, GotCandy};
 enum class Preferance{Liqorice, Orange, Choclate, Celery};
 
 
@@ -35,6 +35,8 @@ class Student{
         double timeToHandDown = 20; //time left on handraising
         double timeToAngryFace = 20; //time left until angry
         double timeToRaisedHand;
+
+        double heartTimer = 2;
 
 
         std::string gender; //kan være girl eller boy

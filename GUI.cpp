@@ -4,8 +4,6 @@
 #include "candy.h"
 #include "teacher.h"
 
-
-// konstanter for bildene:
 int imageWidth = 1000; //bakgrunn
 int imageHeight = 750; //disse må fikses så det ikke er whitespace
 
@@ -14,6 +12,24 @@ int imageHeightStudent = 100;
 
 int imageWidthTeacher = 120;
 int imageHeightTeacher = static_cast<int>(3.5*imageWidthTeacher);
+
+
+ClassRoomWindow::ClassRoomWindow()
+    : AnimationWindow(50, 50, 1024, 768, "Classroom"), openStore{{100, 100}, 50, 50, "OpenStore"}, closeStore{{100,100}, 50, 50, "CloseStore"} {
+    // Here we convert the class method to a void function
+    // by binding this instance of the class to the function
+    openStore.setCallback(std::bind(&ClassRoomWindow::CallbackFunctionStore, this));
+
+    add(openStore);
+}
+
+void ClassRoomWindow::CallbackFunctionStore()
+{
+    draw_rectangle({200,200},200,200, TDT4102::Color::dark_green, TDT4102::Color::transparent);
+}
+
+// konstanter for bildene:
+
 
 //Vektor med lovlige posisjoner for studenter:
 
@@ -30,8 +46,8 @@ std::vector<int> studentWitdths =
     32, 32, 32, 32, 32, 32,
     36, 36, 36, 36, 36, 36,
     48, 41, 42, 44, 44, 44,
-    48, 42, 42, 44, 46, 46, 
-    45, 45, 45, 45, 45, 45
+    52, 48, 48, 36, 48, 46, 
+    48, 48, 50, 28, 50, 54
  
 };
 
@@ -42,8 +58,8 @@ std::vector<int> studentHeights = //burde være 2 av studentWitdths
     60, 60, 60, 60, 60, 60,
     72, 72, 72, 72, 72, 72,
     96, 82, 84, 88, 88, 88,
-    96, 84, 84, 84, 84, 84, 
-    90, 90, 90, 90, 90, 90
+    104, 92, 96, 72, 96, 84, 
+    96, 96, 100, 52, 100, 108
 
 };
 
@@ -52,11 +68,23 @@ Teacher teacher;
 bool enterPressed = false;
 
 
+void storeButton(){
+    
+
+}
+
+
+
+
 void drawpicture(Classroom klasserom) {
-    TDT4102::AnimationWindow window;
+    TDT4102::Image backround("images/Backround.png");
+    ClassRoomWindow window;
+
+    TDT4102::Point topLeftCorner {0, 0};
+    
+
 
     //tegne bakgrunn:
-    TDT4102::Image backround("images/Backround.png");
     TDT4102::Image candy1("images/candy1.png");
 
         // tegne studenter;
@@ -69,15 +97,40 @@ void drawpicture(Classroom klasserom) {
 
     TDT4102::Image boy("images/bulk-image-crop/girlidle.png");
     TDT4102::Image heart("images/Heart.png");
+    TDT4102::Image points("images/Points.png");
+    TDT4102::Image multiplication("images/multiplication.png");
 
     auto last_frame = std::chrono::steady_clock::now();
 
     double total_game_time = 0;
 
-    double heart_timer = 0;
+    //Poengoversikt:
+
+    int points_int = readPointsFile();
+    std::string buttonLabel = std::to_string(points_int);
+    TDT4102::Button button {{874,6}, 37, 35, buttonLabel};
+    button.setButtonColor(TDT4102::Color::white);
+    button.setLabelColor(TDT4102::Color::black);
+    button.setButtonColorBorder(TDT4102::Color::white);
+    window.add(button);
+
+    //BUTIKK
+
+    /*    TDT4102::Button store {{600,600}, 37, 35, "store"};
+    store.setButtonColor(TDT4102::Color::white);
+    store.setLabelColor(TDT4102::Color::black);
+    store.setButtonColorBorder(TDT4102::Color::white);
+    window.add(store);*/
+
+    //store.setCallback(storeButton);
 
 
     while(!window.should_close()) {
+        window.draw_image(topLeftCorner, backround, imageWidth, imageHeight);
+
+        int points_int = readPointsFile();
+        std::string buttonLabel = std::to_string(points_int);
+        button.setLabel(buttonLabel);
 
         /// TING SOM HANDLER OM TIDSUTVIKLING
 
@@ -90,19 +143,22 @@ void drawpicture(Classroom klasserom) {
         total_game_time += delta_time.count();
 
 
-        //std::cout << total_game_time << std::endl;
-        //std::cout << "tid mellom hver loop:"<< delta_time.count() << std::endl;
-
-
         // TEGNE MUS OG BAKGRUNNSBILDE
 
-
-        TDT4102::Point mouseCoordinates = window.get_mouse_coordinates();
+        /*        TDT4102::Point mouseCoordinates = window.get_mouse_coordinates();
         std::string coordinateText = "    " + std::to_string(mouseCoordinates.x) + ", " + std::to_string(mouseCoordinates.y);
         window.draw_text(mouseCoordinates, coordinateText);
+*/
 
-        TDT4102::Point topLeftCorner {0, 0};
-        window.draw_image(topLeftCorner, backround, imageWidth, imageHeight);
+
+
+
+
+        // POENGOVERSIKT - bruker en knapp for å vise poengene fordi den har flere fargevalg og har runde kanter
+
+        //window.draw_rectangle({874,6},75,35, TDT4102::Color::white);
+        window.draw_image({905,6}, heart, 35,35);
+        //window.draw_image({905,15}, multiplication, 20,20);
 
         // KJØPE NYE CANDIES
 
@@ -114,11 +170,11 @@ void drawpicture(Classroom klasserom) {
         }
 
         for (int i = 0; i<klasserom.studentsVector.size(); i++){
-            Student& student = klasserom.studentsVector.at(i); //her var det ikke referanse tidligere
+            Student& student = klasserom.studentsVector.at(i);
             Status status = student.status; 
             std::string statusstring;
 
-            if (student.status == Status::Idle){
+            if (student.status == Status::Idle or student.status == Status::GotCandy){
                 statusstring = "idle";
 
             } else if (student.status == Status::Raised){
@@ -131,19 +187,21 @@ void drawpicture(Classroom klasserom) {
             }
 
             std::string gender = student.gender;
-            char type = student.type; //husk at du ikke har en C gutt, disse kan være tomme stoler?
+            char type = student.type; 
 
-            if(gender == "boy" and type == 'C'){
-                //Do nothing, får forhåpentligvis noen tomme plasser av å gjøre dette (men som kanskje likevel har en status, så må faktisk tegne noen her, hvis ikke kan man kaste godteri til lufta)
+            TDT4102::Image persondrawn("images/bulk-image-crop/"+gender+type+statusstring+".png");
 
-            } else{
-                TDT4102::Image persondrawn("images/bulk-image-crop/"+gender+type+statusstring+".png");
+            window.draw_image(student.placement, persondrawn, studentWitdths.at(i), studentHeights.at(i));
 
-                window.draw_image(student.placement, persondrawn, studentWitdths.at(i), studentHeights.at(i));
+            auto & [x,y] = student.placement;
+
+            if(student.status == Status::GotCandy){
+                int size = static_cast<int>(std::atan(1/(0.66+ student.placementZ*1/13))*70);
+                window.draw_image({x,y-size}, heart, size ,size );
+                }
 
             }
             
-        }
 
 
         // KASTE EN CANDY NÅR ENTER TRYKKES
@@ -156,14 +214,15 @@ void drawpicture(Classroom klasserom) {
         int widthRectangle = 50;
         int heightRectangle = 100;
 
-        TDT4102::Point positionRectangle = {930,640};
+        TDT4102::Point positionBlackRectangle = {930,640};
+        TDT4102::Point positionRedRectangle = {930,740};
 
-        window.draw_rectangle(positionRectangle, widthRectangle , heightRectangle, TDT4102::Color::black);
+        window.draw_rectangle(positionBlackRectangle, widthRectangle , heightRectangle, TDT4102::Color::black);
 
         if (enterPressed){ 
             double startSpeed = chargeSpeed(total_game_time, heightRectangle);
             int startSpeedint = static_cast<int>(startSpeed); //gjør startspeeden til int for tegning av boks
-            window.draw_rectangle(positionRectangle, widthRectangle, - startSpeedint, TDT4102::Color::red);
+            window.draw_rectangle(positionRedRectangle, widthRectangle, - startSpeedint, TDT4102::Color::red);
         }
 
         if(lastEnterPress and not enterPressed){ // kaster når enter ikke lenger er nede (unngår mange candies)
@@ -181,8 +240,9 @@ void drawpicture(Classroom klasserom) {
             double size = static_cast<int>(std::atan(1/(0.66+ candy->zPositionCandyDouble*1/13))*70); //originalt 0.66
 
             if (klasserom.hasCollided(candy, 50)){ // candy er en peker, men funksjonen har ikke koordinatene til candiet
-                std::cout << "gratulerer!!" << std::endl;
-                heart_timer = 5;
+                delete candy;
+                klasserom.candiesVector.erase(klasserom.candiesVector.begin() + i);
+
             }
 
             bool aboveFloor = zAboveFloor(candy->xPositionCandyDouble, candy->yPositionCandyDouble, candy->zPositionCandyDouble);
@@ -198,12 +258,6 @@ void drawpicture(Classroom klasserom) {
 
             //SJEKKER OM CANDY HAR KOLLIDERT MED NOEN
             
-        }
-
-        // Handle heart showing
-        if (heart_timer > 0){
-            heart_timer-= delta_time.count();
-            window.draw_image({100,100}, heart, 100,100);
         }
 
         
@@ -241,3 +295,4 @@ void drawpicture(Classroom klasserom) {
     }
 
 }
+

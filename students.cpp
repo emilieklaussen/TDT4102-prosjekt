@@ -33,10 +33,6 @@ Student::Student(
 void Student::changeStatus(std::chrono::duration<double> delta_time) //sjekk om du må ha større grenser på intervallet
 {
     if(status == Status::Idle){ 
-        if(gotCandy){
-            // DO NOTHING
-        }
-        else{
             if(timeToRaisedHand < 0){
                 status = Status::Raised; //når tiden har gått ut, rekk opp hånd
                 std::random_device rd; //trekk en ny eksponentialfordeling
@@ -47,7 +43,6 @@ void Student::changeStatus(std::chrono::duration<double> delta_time) //sjekk om 
                 timeToRaisedHand -= delta_time.count(); //litt usikker på hva .count betyr, bare har sett det, må finne ut
                 //std::cout << "time to raised hand:" << timeToRaisedHand << std::endl;
             }
-        }
 
     } else if(status == Status::Raised){
         timeToAngryFace -= delta_time.count();
@@ -64,6 +59,13 @@ void Student::changeStatus(std::chrono::duration<double> delta_time) //sjekk om 
             status = Status::Idle;
             timeToHandDown = 20; //hadde vært nice å ikke måtte endre overalt
 
+        }
+
+    } else if(status == Status::GotCandy){
+        heartTimer -=delta_time.count();
+        if(heartTimer < 0){
+            status = Status::Idle;
+            heartTimer = 2;
         }
 
     }
