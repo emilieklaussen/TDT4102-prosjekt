@@ -12,12 +12,23 @@ void drawpicture(Classroom klasserom); //hadde vært smooth om den tok inn et cl
 class ClassRoomWindow : public TDT4102::AnimationWindow {
     public: 
      ClassRoomWindow();
-     void CallbackFunctionStore(); //skal tegne et rektangel i vinduet
+     void CallbackFunctionOpenStore(); 
+     void CallbackFunctionCloseStore();
 
-    private:
+     void CallbackFunctionBuyCarrot(); //TODO: definer callbackfunksjoner
+     void CallbackFunctionBuyCaramel();
+     void CallbackFunctionBuyCandy3();
+
+     double timeForOpenWindow = 0; //
+     bool StoreIsOpen = false;
+
+
      TDT4102::Button openStore;
      TDT4102::Button closeStore;
+     TDT4102::Button buyCarrot;
+     TDT4102::Button buyCaramel;
+     TDT4102::Button buyCandy3;
  };
 
 
-void storeButton(TDT4102::AnimationWindow& window);
+

@@ -4,6 +4,7 @@
 #include "candy.h"
 #include "teacher.h"
 
+
 int imageWidth = 1000; //bakgrunn
 int imageHeight = 750; //disse må fikses så det ikke er whitespace
 
@@ -15,17 +16,61 @@ int imageHeightTeacher = static_cast<int>(3.5*imageWidthTeacher);
 
 
 ClassRoomWindow::ClassRoomWindow()
-    : AnimationWindow(50, 50, 1024, 768, "Classroom"), openStore{{100, 100}, 50, 50, "OpenStore"}, closeStore{{100,100}, 50, 50, "CloseStore"} {
+    : AnimationWindow(50, 50, 1024, 768, "Classroom"), 
+    openStore{{922, 10}, 75, 50, "Store"}, 
+    closeStore{{922,10}, 75, 50, "Close"},
+    buyCarrot{{922,100}, 75, 50, "Buy"},
+    buyCaramel{{922,215}, 75, 50, "Buy"},
+    buyCandy3{{922,330}, 75, 50, "Buy"} 
+
+     {
     // Here we convert the class method to a void function
     // by binding this instance of the class to the function
-    openStore.setCallback(std::bind(&ClassRoomWindow::CallbackFunctionStore, this));
+    openStore.setCallback(std::bind(&ClassRoomWindow::CallbackFunctionOpenStore, this));
+    closeStore.setCallback(std::bind(&ClassRoomWindow::CallbackFunctionCloseStore, this));
+    buyCarrot.setCallback(std::bind(&ClassRoomWindow::CallbackFunctionBuyCarrot, this));
+    buyCaramel.setCallback(std::bind(&ClassRoomWindow::CallbackFunctionBuyCaramel, this));
+    buyCandy3.setCallback(std::bind(&ClassRoomWindow::CallbackFunctionBuyCandy3, this));
 
     add(openStore);
+    add(closeStore);
+    add(buyCandy3);
+    add(buyCarrot);
+    add(buyCaramel);
+
+    if (StoreIsOpen){
+        closeStore.setVisible(true);
+    } else{
+        closeStore.setVisible(false);
+    }
 }
 
-void ClassRoomWindow::CallbackFunctionStore()
+void ClassRoomWindow::CallbackFunctionOpenStore()
 {
-    draw_rectangle({200,200},200,200, TDT4102::Color::dark_green, TDT4102::Color::transparent);
+    StoreIsOpen = true;
+    timeForOpenWindow = 50;
+}
+
+void ClassRoomWindow::CallbackFunctionCloseStore()
+{
+    StoreIsOpen = false;
+    timeForOpenWindow = 0;
+
+}
+
+void ClassRoomWindow::CallbackFunctionBuyCarrot()
+{
+    //trekk fra penger
+}
+
+void ClassRoomWindow::CallbackFunctionBuyCaramel()
+{
+    //trekk fra penger
+}
+
+void ClassRoomWindow::CallbackFunctionBuyCandy3()
+{
+    //trekk fra penger
 }
 
 // konstanter for bildene:
@@ -68,11 +113,6 @@ Teacher teacher;
 bool enterPressed = false;
 
 
-void storeButton(){
-    
-
-}
-
 
 
 
@@ -99,6 +139,8 @@ void drawpicture(Classroom klasserom) {
     TDT4102::Image heart("images/Heart.png");
     TDT4102::Image points("images/Points.png");
     TDT4102::Image multiplication("images/multiplication.png");
+    TDT4102::Image store("images/store.png");
+    TDT4102::Image meny("images/Meny.png");
 
     auto last_frame = std::chrono::steady_clock::now();
 
@@ -108,29 +150,19 @@ void drawpicture(Classroom klasserom) {
 
     int points_int = readPointsFile();
     std::string buttonLabel = std::to_string(points_int);
-    TDT4102::Button button {{874,6}, 37, 35, buttonLabel};
+    TDT4102::Button button {{80,29}, 37, 35, buttonLabel};
     button.setButtonColor(TDT4102::Color::white);
     button.setLabelColor(TDT4102::Color::black);
     button.setButtonColorBorder(TDT4102::Color::white);
     window.add(button);
 
-    //BUTIKK
 
-    /*    TDT4102::Button store {{600,600}, 37, 35, "store"};
-    store.setButtonColor(TDT4102::Color::white);
-    store.setLabelColor(TDT4102::Color::black);
-    store.setButtonColorBorder(TDT4102::Color::white);
-    window.add(store);*/
-
-    //store.setCallback(storeButton);
 
 
     while(!window.should_close()) {
         window.draw_image(topLeftCorner, backround, imageWidth, imageHeight);
 
-        int points_int = readPointsFile();
-        std::string buttonLabel = std::to_string(points_int);
-        button.setLabel(buttonLabel);
+
 
         /// TING SOM HANDLER OM TIDSUTVIKLING
 
@@ -143,21 +175,22 @@ void drawpicture(Classroom klasserom) {
         total_game_time += delta_time.count();
 
 
-        // TEGNE MUS OG BAKGRUNNSBILDE
-
-        /*        TDT4102::Point mouseCoordinates = window.get_mouse_coordinates();
+        // TEGNE MUS og koordinater
+/*    TDT4102::Point mouseCoordinates = window.get_mouse_coordinates();
         std::string coordinateText = "    " + std::to_string(mouseCoordinates.x) + ", " + std::to_string(mouseCoordinates.y);
-        window.draw_text(mouseCoordinates, coordinateText);
-*/
-
-
+        window.draw_text(mouseCoordinates, coordinateText);*/
+           
 
 
 
         // POENGOVERSIKT - bruker en knapp for å vise poengene fordi den har flere fargevalg og har runde kanter
 
+        int points_int = readPointsFile();
+        std::string buttonLabel = std::to_string(points_int);
+        button.setLabel(buttonLabel);
+
         //window.draw_rectangle({874,6},75,35, TDT4102::Color::white);
-        window.draw_image({905,6}, heart, 35,35);
+        window.draw_image({42,29}, heart, 35,35);
         //window.draw_image({905,15}, multiplication, 20,20);
 
         // KJØPE NYE CANDIES
@@ -286,6 +319,28 @@ void drawpicture(Classroom klasserom) {
         TDT4102::Image bart("/Users/emiliekristinnygard/Documents/C++/Prosjekt/images/teacherbetter.png");
 
         window.draw_image({teacher.x, klasserom.yCoordinateTeacher}, bart , imageWidthTeacher ,imageHeightTeacher);
+
+
+        //BUTIKK
+        if (window.timeForOpenWindow > 0){ // IF STORE IS OPEN
+            window.StoreIsOpen = true;
+            window.timeForOpenWindow -= delta_time.count();
+            window.closeStore.setVisible(true);
+            window.draw_image({825,24},meny, 200, 300);
+            window.openStore.setVisible(false);
+            window.closeStore.setVisible(true);
+            window.buyCarrot.setVisible(true);
+            window.buyCaramel.setVisible(true);
+            window.buyCandy3.setVisible(true);
+
+        }else{
+            window.StoreIsOpen = false;
+            window.closeStore.setVisible(false);
+            window.openStore.setVisible(true);
+            window.buyCarrot.setVisible(false);
+            window.buyCaramel.setVisible(false);
+            window.buyCandy3.setVisible(false);
+        }
 
 
 
