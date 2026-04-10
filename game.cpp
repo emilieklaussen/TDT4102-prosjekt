@@ -2,18 +2,36 @@
 #include <string>
 #include <chrono>
 #include "candy.h"
-#include <random>
+
+
+
+
+int readPointsFile(){
+    std::ifstream inputStream{"points.txt"};
+
+    if (!inputStream) { // Sjekker om strømmen ble åpnet
+        std::cout << "Could not open file" << std::endl;
+    }
+    int points;
+
+    while(inputStream >> points) {
+        
+    }
+
+    return points;
+
+}
 
 
 std::vector<TDT4102::Point> legalPositions = {
-    {290, 195}, {424, 195}, {480, 195}, {547, 195}, {664, 195}, {740, 195}, //ikke AI-generert
-    {192, 235}, {350, 215}, {445, 235}, {508, 235}, {560, 235}, {868, 215}, //ikke AI-generert
-    {280, 248}, {397, 276}, {464, 277}, {545, 276}, {675, 249}, {812, 249}, //ikke AI-generert
-    {75, 294}, {233, 349-84}, {436, 387-88}, {507, 380-88}, {742, 349-88}, {853, 353-88}, //ikke AI-generert
-    {370, 325}, {411, 325}, {452, 325}, {493, 325}, {534, 325}, {575, 325},
-    {355, 360}, {402, 360}, {449, 360}, {496, 360}, {543, 360}, {590, 360}
+    {290, 195}, {424, 195}, {480, 195}, {547, 195}, {664, 195}, {740, 195}, 
+    {192, 235}, {350, 215}, {445, 235}, {508, 235}, {560, 235}, {868, 215}, 
+    {280, 248}, {397, 276}, {464, 277}, {545, 276}, {675, 249}, {812, 249}, 
+    {75, 294}, {233, 349-84}, {436, 387-88}, {507, 380-88}, {742, 349-88}, {853, 353-88}, 
+    {41, 431-104}, {241, 385-92}, {382, 414-96}, {72, 298-72}, {598, 415-96}, {812, 388-84},
+    {169, 423-96}, {463, 454-96}, {514, 454-100}, {618, 220-52}, {797, 421 -100}, {906, 428-108}
 
-}; //AIgenerert, burde endres på
+}; 
 
 
 std::vector<int> zPositions = {
@@ -35,13 +53,14 @@ void fillZPositions(std::vector<int> &zPositions){
 Classroom::Classroom(int numberOfStudents, std::string level) //initialisere et klasserom med studenter
 {
     fillZPositions(zPositions); //burde absolutt ikke gjøres i konstruktøren
+    pointCount = readPointsFile();
 
     std::vector<std::string> genders = {"girl", "boy"};
     std::vector<char> types = {'A', 'B', 'C'};
 
     std::random_device rd;
 
-    // pass på at to like studenter ikke sitter ved siden av hverandre
+    // pass på at to like studenter ikke sitter ved siden av hverandre?
     for (int i = 0; i<numberOfStudents; i++){
         std::uniform_int_distribution<int> genderChooser(0,1);
         std::uniform_int_distribution<int> typeChooser (0,2);
@@ -119,9 +138,19 @@ bool Classroom::hasCollided(Candy* &candy, int uncertainty) //ta inn en candy el
         allTrue = zPositionTrue && xPositionTrue && yPositionTrue && raisedTrue;
 
         if(allTrue){
+            //endrer status til student
             std::cout << "nå skal status endres" << std::endl;
-            student.status = Status::Idle; //denne endres på
+            student.status = Status::GotCandy; //denne endres på
             student.gotCandy = true;
+
+            //øker antall poeng i points.txt
+            std::filesystem::path fileNamePoints{"points.txt"};
+            std::ofstream outputStreamPoints{fileNamePoints};
+            pointCount += 1;
+            outputStreamPoints << pointCount;
+
+
+
             return true; //derfor må jeg ha med denne så det forsatt skal fungere å få hjerte
         }
 
