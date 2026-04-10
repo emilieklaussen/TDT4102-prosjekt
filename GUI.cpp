@@ -81,7 +81,7 @@ void drawpicture(Classroom klasserom) {
     ClassRoomWindow window;
 
     TDT4102::Point topLeftCorner {0, 0};
-    window.draw_image(topLeftCorner, backround, imageWidth, imageHeight);
+    
 
 
     //tegne bakgrunn:
@@ -126,6 +126,7 @@ void drawpicture(Classroom klasserom) {
 
 
     while(!window.should_close()) {
+        window.draw_image(topLeftCorner, backround, imageWidth, imageHeight);
 
         int points_int = readPointsFile();
         std::string buttonLabel = std::to_string(points_int);
@@ -144,11 +145,13 @@ void drawpicture(Classroom klasserom) {
 
         // TEGNE MUS OG BAKGRUNNSBILDE
 
-
-
-        TDT4102::Point mouseCoordinates = window.get_mouse_coordinates();
+        /*        TDT4102::Point mouseCoordinates = window.get_mouse_coordinates();
         std::string coordinateText = "    " + std::to_string(mouseCoordinates.x) + ", " + std::to_string(mouseCoordinates.y);
         window.draw_text(mouseCoordinates, coordinateText);
+*/
+
+
+
 
 
         // POENGOVERSIKT - bruker en knapp for å vise poengene fordi den har flere fargevalg og har runde kanter
