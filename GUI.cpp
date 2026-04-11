@@ -60,7 +60,7 @@ void ClassRoomWindow::CallbackFunctionCloseStore()
 
 void ClassRoomWindow::CallbackFunctionBuyCarrot()
 {
-    //trekk fra penger
+    //trekk fra penger første gang man vil ha, men ikke ellers, betyr at man må lagre det et sted, f.eks i points.txt!
 }
 
 void ClassRoomWindow::CallbackFunctionBuyCaramel()
@@ -117,6 +117,7 @@ bool enterPressed = false;
 
 
 void drawpicture(Classroom klasserom) {
+    Gameprogress gmp;
     TDT4102::Image backround("images/Backround.png");
     ClassRoomWindow window;
 
@@ -141,6 +142,7 @@ void drawpicture(Classroom klasserom) {
     TDT4102::Image multiplication("images/multiplication.png");
     TDT4102::Image store("images/store.png");
     TDT4102::Image meny("images/Meny.png");
+    TDT4102::Image carrot("images/Carrot.png");
 
     auto last_frame = std::chrono::steady_clock::now();
 
@@ -148,8 +150,8 @@ void drawpicture(Classroom klasserom) {
 
     //Poengoversikt:
 
-    int points_int = readPointsFile();
-    std::string buttonLabel = std::to_string(points_int);
+    int points_int = readPointsFile(gmp);
+    std::string buttonLabel = std::to_string(gmp.pointCount);
     TDT4102::Button button {{80,29}, 37, 35, buttonLabel};
     button.setButtonColor(TDT4102::Color::white);
     button.setLabelColor(TDT4102::Color::black);
@@ -176,16 +178,16 @@ void drawpicture(Classroom klasserom) {
 
 
         // TEGNE MUS og koordinater
-/*    TDT4102::Point mouseCoordinates = window.get_mouse_coordinates();
+        TDT4102::Point mouseCoordinates = window.get_mouse_coordinates();
         std::string coordinateText = "    " + std::to_string(mouseCoordinates.x) + ", " + std::to_string(mouseCoordinates.y);
-        window.draw_text(mouseCoordinates, coordinateText);*/
+        window.draw_text({mouseCoordinates.x + 20, mouseCoordinates.y + 20 }, coordinateText);
            
 
 
 
         // POENGOVERSIKT - bruker en knapp for å vise poengene fordi den har flere fargevalg og har runde kanter
 
-        int points_int = readPointsFile();
+        int points_int = readPointsFile(gmp);
         std::string buttonLabel = std::to_string(points_int);
         button.setLabel(buttonLabel);
 
@@ -272,7 +274,7 @@ void drawpicture(Classroom klasserom) {
             candy->throwCandy(candy->startVelocity,3.14156/2-0.1, 0., 60, total_game_time);
             double size = static_cast<int>(std::atan(1/(0.66+ candy->zPositionCandyDouble*1/13))*70); //originalt 0.66
 
-            if (klasserom.hasCollided(candy, 50)){ // candy er en peker, men funksjonen har ikke koordinatene til candiet
+            if (klasserom.hasCollided(candy, 50, gmp)){ // candy er en peker, men funksjonen har ikke koordinatene til candiet
                 delete candy;
                 klasserom.candiesVector.erase(klasserom.candiesVector.begin() + i);
 
@@ -333,7 +335,9 @@ void drawpicture(Classroom klasserom) {
             window.buyCaramel.setVisible(true);
             window.buyCandy3.setVisible(true);
 
-        }else{
+            window.draw_image({883,162}, carrot, 50,50);
+
+        }else{ // IF STORE IS CLOSED
             window.StoreIsOpen = false;
             window.closeStore.setVisible(false);
             window.openStore.setVisible(true);

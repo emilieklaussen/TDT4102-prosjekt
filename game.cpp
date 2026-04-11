@@ -4,23 +4,39 @@
 #include "candy.h"
 
 
+std::istream &operator>>(std::istream &is, Gameprogress& gmp)
+{
+    is >> gmp.pointCount;
+    is >> gmp.ownsCaramel;
+    is >> gmp.ownsCarrot;
 
+    return is;
+}
 
-int readPointsFile(){
+std::ostream &operator<<(std::ostream &os, Gameprogress& gmp)
+{
+    os << gmp.pointCount << std::endl;
+    os << gmp.ownsCaramel << std::endl;
+    os << gmp.ownsCarrot << std::endl;
+
+    return os;
+}
+
+int readPointsFile(Gameprogress& gmp){ // Lagrer poengene i fila som medlemsvariabeler til klassen Gameprogress
     std::ifstream inputStream{"points.txt"};
 
     if (!inputStream) { // Sjekker om strømmen ble åpnet
         std::cout << "Could not open file" << std::endl;
     }
-    int points;
 
-    while(inputStream >> points) {
-        
+    while(inputStream >> gmp) { // dette fungerer ikke
     }
 
-    return points;
+    return gmp.pointCount;
 
 }
+
+
 
 
 std::vector<TDT4102::Point> legalPositions = {
@@ -53,7 +69,6 @@ void fillZPositions(std::vector<int> &zPositions){
 Classroom::Classroom(int numberOfStudents, std::string level) //initialisere et klasserom med studenter
 {
     fillZPositions(zPositions); //burde absolutt ikke gjøres i konstruktøren
-    pointCount = readPointsFile();
 
     std::vector<std::string> genders = {"girl", "boy"};
     std::vector<char> types = {'A', 'B', 'C'};
@@ -94,12 +109,9 @@ std::vector<Student> &Classroom::getStudentVector()
     return studentsVector;
 }
 
-void Classroom::moveTeacher(TDT4102::AnimationWindow window) //brukes ikke??
-{
 
-}
 
-bool Classroom::hasCollided(Candy* &candy, int uncertainty) //ta inn en candy eller en peker til en candy, tenk på referanse også
+bool Classroom::hasCollided(Candy* &candy, int uncertainty, Gameprogress gmp) //ta inn en candy eller en peker til en candy, tenk på referanse også
 {
   
     for (int i = 0; i< studentsVector.size(); i++){
@@ -146,8 +158,8 @@ bool Classroom::hasCollided(Candy* &candy, int uncertainty) //ta inn en candy el
             //øker antall poeng i points.txt
             std::filesystem::path fileNamePoints{"points.txt"};
             std::ofstream outputStreamPoints{fileNamePoints};
-            pointCount += 1;
-            outputStreamPoints << pointCount;
+            gmp.pointCount += 1; 
+            outputStreamPoints << gmp;
 
 
 
@@ -159,8 +171,4 @@ bool Classroom::hasCollided(Candy* &candy, int uncertainty) //ta inn en candy el
     return false;
 
 }
-
-
-
-
 
