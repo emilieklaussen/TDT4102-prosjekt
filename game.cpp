@@ -7,7 +7,7 @@
 std::istream &operator>>(std::istream &is, Gameprogress& gmp)
 {
     is >> gmp.pointCount;
-    is >> gmp.ownsCaramel;
+    is >> gmp.ownsSwirl;
     is >> gmp.ownsCarrot;
 
     return is;
@@ -16,7 +16,7 @@ std::istream &operator>>(std::istream &is, Gameprogress& gmp)
 std::ostream &operator<<(std::ostream &os, Gameprogress& gmp)
 {
     os << gmp.pointCount << std::endl;
-    os << gmp.ownsCaramel << std::endl;
+    os << gmp.ownsSwirl << std::endl;
     os << gmp.ownsCarrot << std::endl;
 
     return os;
@@ -29,7 +29,7 @@ int readPointsFile(Gameprogress& gmp){ // Lagrer poengene i fila som medlemsvari
         std::cout << "Could not open file" << std::endl;
     }
 
-    while(inputStream >> gmp) { // dette fungerer ikke
+    while(inputStream >> gmp) { 
     }
 
     return gmp.pointCount;

@@ -13,7 +13,7 @@ class Gameprogress{ //hadde vært chill å skrive over til denne, vet ikke hvorf
     public:
         int pointCount = 0;
         bool ownsCarrot = 0;
-        bool ownsCaramel = 0;
+        bool ownsSwirl = 0;
         
 
         friend std::istream& operator>>(std::istream& is, Gameprogress& gmp);

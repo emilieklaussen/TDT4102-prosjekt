@@ -16,27 +16,27 @@ int imageHeightTeacher = static_cast<int>(3.5*imageWidthTeacher);
 
 
 ClassRoomWindow::ClassRoomWindow()
-    : AnimationWindow(50, 50, 1024, 768, "Classroom"), 
+    : AnimationWindow(50, 50, 1500, 768, "Classroom"), 
     openStore{{922, 10}, 75, 50, "Store"}, 
     closeStore{{922,10}, 75, 50, "Close"},
     buyCarrot{{922,100}, 75, 50, "Buy"},
-    buyCaramel{{922,215}, 75, 50, "Buy"},
-    buyCandy3{{922,330}, 75, 50, "Buy"} 
+    buyCandySwirl{{922,215}, 75, 50, "Buy"}
 
-     {
+
+    {
     // Here we convert the class method to a void function
     // by binding this instance of the class to the function
     openStore.setCallback(std::bind(&ClassRoomWindow::CallbackFunctionOpenStore, this));
     closeStore.setCallback(std::bind(&ClassRoomWindow::CallbackFunctionCloseStore, this));
     buyCarrot.setCallback(std::bind(&ClassRoomWindow::CallbackFunctionBuyCarrot, this));
-    buyCaramel.setCallback(std::bind(&ClassRoomWindow::CallbackFunctionBuyCaramel, this));
-    buyCandy3.setCallback(std::bind(&ClassRoomWindow::CallbackFunctionBuyCandy3, this));
+    buyCandySwirl.setCallback(std::bind(&ClassRoomWindow::CallbackFunctionBuyCandySwirl, this));
+
 
     add(openStore);
     add(closeStore);
-    add(buyCandy3);
+
     add(buyCarrot);
-    add(buyCaramel);
+    add(buyCandySwirl);
 
     if (StoreIsOpen){
         closeStore.setVisible(true);
@@ -60,18 +60,17 @@ void ClassRoomWindow::CallbackFunctionCloseStore()
 
 void ClassRoomWindow::CallbackFunctionBuyCarrot()
 {
-    //trekk fra penger første gang man vil ha, men ikke ellers, betyr at man må lagre det et sted, f.eks i points.txt!
+    if (!CarrotAvailable && money > 10){//la oss si at prisen er 100, dette kan godt endres på
+        CarrotAvailable = true;
+        money -=10;
+    }
 }
 
-void ClassRoomWindow::CallbackFunctionBuyCaramel()
+void ClassRoomWindow::CallbackFunctionBuyCandySwirl()
 {
     //trekk fra penger
 }
 
-void ClassRoomWindow::CallbackFunctionBuyCandy3()
-{
-    //trekk fra penger
-}
 
 // konstanter for bildene:
 
@@ -143,6 +142,9 @@ void drawpicture(Classroom klasserom) {
     TDT4102::Image store("images/store.png");
     TDT4102::Image meny("images/Meny.png");
     TDT4102::Image carrot("images/Carrot.png");
+    TDT4102::Image butikk("images/Butikk.png");
+    TDT4102::Image candyswirl("images/Candyswirl.png");
+    TDT4102::Image hanginglock("images/Hengelås.png");
 
     auto last_frame = std::chrono::steady_clock::now();
 
@@ -324,26 +326,41 @@ void drawpicture(Classroom klasserom) {
 
 
         //BUTIKK
+
+
+
+
         if (window.timeForOpenWindow > 0){ // IF STORE IS OPEN
             window.StoreIsOpen = true;
             window.timeForOpenWindow -= delta_time.count();
             window.closeStore.setVisible(true);
-            window.draw_image({825,24},meny, 200, 300);
+            window.draw_image({1000,1},butikk, 300, 500);
             window.openStore.setVisible(false);
             window.closeStore.setVisible(true);
             window.buyCarrot.setVisible(true);
-            window.buyCaramel.setVisible(true);
-            window.buyCandy3.setVisible(true);
+            window.buyCandySwirl.setVisible(true);
 
-            window.draw_image({883,162}, carrot, 50,50);
+            window.draw_image({1130,376}, carrot, 60,60);
+            window.draw_image({1160,230}, candyswirl, 60,90, 45);
+
+            if (!gmp.ownsSwirl){
+                window.draw_image({1090,190}, hanginglock, 130,130);
+            }
+
+            if(!gmp.ownsCarrot){
+                window.draw_image({1090,377}, hanginglock, 130,130);
+            }
+
+
+
+
 
         }else{ // IF STORE IS CLOSED
             window.StoreIsOpen = false;
             window.closeStore.setVisible(false);
             window.openStore.setVisible(true);
             window.buyCarrot.setVisible(false);
-            window.buyCaramel.setVisible(false);
-            window.buyCandy3.setVisible(false);
+            window.buyCandySwirl.setVisible(false);
         }
 
 

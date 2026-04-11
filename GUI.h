@@ -5,9 +5,8 @@
 #include "candy.h"
 #include "widgets/Button.h"
 
-//legge til bakgrunnsbildet
 
-void drawpicture(Classroom klasserom); //hadde vært smooth om den tok inn et classroom elns, lage en get funksjon!
+void drawpicture(Classroom klasserom); 
 
 class ClassRoomWindow : public TDT4102::AnimationWindow {
     public: 
@@ -15,19 +14,23 @@ class ClassRoomWindow : public TDT4102::AnimationWindow {
      void CallbackFunctionOpenStore(); 
      void CallbackFunctionCloseStore();
 
-     void CallbackFunctionBuyCarrot(); //TODO: definer callbackfunksjoner
-     void CallbackFunctionBuyCaramel();
-     void CallbackFunctionBuyCandy3();
+     void CallbackFunctionBuyCarrot(); 
+     void CallbackFunctionBuyCandySwirl();
 
      double timeForOpenWindow = 0; //
      bool StoreIsOpen = false;
+
+     // LIKT SOM GMP INNHOLD MED MÅTTE HA TAK I DET:
+     int money;
+     bool CarrotAvailable = false; //bare putter den her OGSÅ, ikke så smooth løst men whatever
+     bool CandySwirlAvailable = false;
+
 
 
      TDT4102::Button openStore;
      TDT4102::Button closeStore;
      TDT4102::Button buyCarrot;
-     TDT4102::Button buyCaramel;
-     TDT4102::Button buyCandy3;
+     TDT4102::Button buyCandySwirl;
  };
 
 

@@ -2,7 +2,7 @@
 #include <iostream>
 #include <chrono>
 
-enum class CandyType{Candy, Carrot, Caramel, Liqorice};
+enum class CandyType{Candy, CandySwirl, Carrot};
 
 
 class Candy{
@@ -23,8 +23,6 @@ class Candy{
 
         double timeForThrow; //tid for når denne candyen blir kastet
 
-        int price;
-        int size;
 
         double xPositionCandyDouble = 0;
         double yPositionCandyDouble = 0;
