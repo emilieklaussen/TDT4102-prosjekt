@@ -1,6 +1,6 @@
+#pragma once
 #include "GUI.h" 
 #include "students.h"
-#include "game.h"
 #include "candy.h"
 #include "teacher.h"
 
@@ -15,64 +15,8 @@ int imageWidthTeacher = 120;
 int imageHeightTeacher = static_cast<int>(3.5*imageWidthTeacher);
 
 
-ClassRoomWindow::ClassRoomWindow()
-    : AnimationWindow(50, 50, 1500, 768, "Classroom"), 
-    openStore{{922, 10}, 75, 50, "Store"}, 
-    closeStore{{922,10}, 75, 50, "Close"},
-    buyCarrot{{922,100}, 75, 50, "Buy"},
-    buyCandySwirl{{922,215}, 75, 50, "Buy"}
 
 
-    {
-    // Here we convert the class method to a void function
-    // by binding this instance of the class to the function
-    openStore.setCallback(std::bind(&ClassRoomWindow::CallbackFunctionOpenStore, this));
-    closeStore.setCallback(std::bind(&ClassRoomWindow::CallbackFunctionCloseStore, this));
-    buyCarrot.setCallback(std::bind(&ClassRoomWindow::CallbackFunctionBuyCarrot, this));
-    buyCandySwirl.setCallback(std::bind(&ClassRoomWindow::CallbackFunctionBuyCandySwirl, this));
-
-
-    add(openStore);
-    add(closeStore);
-
-    add(buyCarrot);
-    add(buyCandySwirl);
-
-    if (StoreIsOpen){
-        closeStore.setVisible(true);
-    } else{
-        closeStore.setVisible(false);
-    }
-}
-
-void ClassRoomWindow::CallbackFunctionOpenStore()
-{
-    StoreIsOpen = true;
-    timeForOpenWindow = 50;
-}
-
-void ClassRoomWindow::CallbackFunctionCloseStore()
-{
-    StoreIsOpen = false;
-    timeForOpenWindow = 0;
-
-}
-
-void ClassRoomWindow::CallbackFunctionBuyCarrot()
-{
-    if (!CarrotAvailable && money > 10){//la oss si at prisen er 100, dette kan godt endres på
-        CarrotAvailable = true;
-        money -=10;
-    }
-}
-
-void ClassRoomWindow::CallbackFunctionBuyCandySwirl()
-{
-    //trekk fra penger
-}
-
-
-// konstanter for bildene:
 
 
 //Vektor med lovlige posisjoner for studenter:
@@ -115,17 +59,16 @@ bool enterPressed = false;
 
 
 
-void drawpicture(Classroom klasserom) {
-    Gameprogress gmp;
+void drawpicture(Classroom klasserom, ClassRoomWindow& window) {
+
     TDT4102::Image backround("images/Backround.png");
-    ClassRoomWindow window;
 
     TDT4102::Point topLeftCorner {0, 0};
     
 
 
     //tegne bakgrunn:
-    TDT4102::Image candy1("images/candy1.png");
+
 
         // tegne studenter;
 
@@ -152,18 +95,35 @@ void drawpicture(Classroom klasserom) {
 
     //Poengoversikt:
 
-    int points_int = readPointsFile(gmp);
-    std::string buttonLabel = std::to_string(gmp.pointCount);
+    std::string buttonLabel = std::to_string(window.pointCount);
     TDT4102::Button button {{80,29}, 37, 35, buttonLabel};
     button.setButtonColor(TDT4102::Color::white);
     button.setLabelColor(TDT4102::Color::black);
     button.setButtonColorBorder(TDT4102::Color::white);
     window.add(button);
 
-
+    TDT4102::Image candybar("images/candy1.png");
 
 
     while(!window.should_close()) {
+
+
+        std::string candytype;
+
+        if(window.selectedCandy){
+            candytype = "candy1";
+        } else if(window.selectedCarrot){
+            candytype = "Carrot";
+        }else if(window.selectedSwirl){
+            candytype = "Candyswirl";
+        }
+
+
+        TDT4102::Image candy1("images/"+ candytype + ".png");
+
+
+
+
         window.draw_image(topLeftCorner, backround, imageWidth, imageHeight);
 
 
@@ -189,15 +149,15 @@ void drawpicture(Classroom klasserom) {
 
         // POENGOVERSIKT - bruker en knapp for å vise poengene fordi den har flere fargevalg og har runde kanter
 
-        int points_int = readPointsFile(gmp);
-        std::string buttonLabel = std::to_string(points_int);
+        std::string buttonLabel = std::to_string(window.pointCount);
         button.setLabel(buttonLabel);
+        button.setLabel(buttonLabel);
+
+
 
         //window.draw_rectangle({874,6},75,35, TDT4102::Color::white);
         window.draw_image({42,29}, heart, 35,35);
         //window.draw_image({905,15}, multiplication, 20,20);
-
-        // KJØPE NYE CANDIES
 
 
         // GÅR GJENNOM STUDENTENE OG ENDRER STATUS
@@ -276,7 +236,7 @@ void drawpicture(Classroom klasserom) {
             candy->throwCandy(candy->startVelocity,3.14156/2-0.1, 0., 60, total_game_time);
             double size = static_cast<int>(std::atan(1/(0.66+ candy->zPositionCandyDouble*1/13))*70); //originalt 0.66
 
-            if (klasserom.hasCollided(candy, 50, gmp)){ // candy er en peker, men funksjonen har ikke koordinatene til candiet
+            if (klasserom.hasCollided(candy, 50, window)){ // candy er en peker, men funksjonen har ikke koordinatene til candiet
                 delete candy;
                 klasserom.candiesVector.erase(klasserom.candiesVector.begin() + i);
 
@@ -329,7 +289,6 @@ void drawpicture(Classroom klasserom) {
 
 
 
-
         if (window.timeForOpenWindow > 0){ // IF STORE IS OPEN
             window.StoreIsOpen = true;
             window.timeForOpenWindow -= delta_time.count();
@@ -342,17 +301,24 @@ void drawpicture(Classroom klasserom) {
 
             window.draw_image({1130,376}, carrot, 60,60);
             window.draw_image({1160,230}, candyswirl, 60,90, 45);
+            window.draw_image({1130,120}, candybar, 60,60);
 
-            if (!gmp.ownsSwirl){
+            if (!window.ownsSwirl){
                 window.draw_image({1090,190}, hanginglock, 130,130);
+            }else{
+                window.buyCandySwirl.setVisible(false);
+                window.selectCandy.setVisible(true);
+                window.selectSwirl.setVisible(true);
             }
 
-            if(!gmp.ownsCarrot){
-                window.draw_image({1090,377}, hanginglock, 130,130);
+            if(!window.ownsCarrot){
+                window.draw_image({1090,321}, hanginglock, 130,130);
+
+            }else{
+                window.buyCarrot.setVisible(false);
+                window.selectCandy.setVisible(true);
+                window.selectCarrot.setVisible(true);
             }
-
-
-
 
 
         }else{ // IF STORE IS CLOSED
@@ -361,13 +327,14 @@ void drawpicture(Classroom klasserom) {
             window.openStore.setVisible(true);
             window.buyCarrot.setVisible(false);
             window.buyCandySwirl.setVisible(false);
+
+            window.selectCandy.setVisible(false);
+            window.selectCarrot.setVisible(false);
+            window.selectSwirl.setVisible(false);
         }
-
-
-
-    
-        
+            
         window.next_frame();
+        savePoints(window);
     }
 
 }

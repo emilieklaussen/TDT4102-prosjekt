@@ -1,38 +1,20 @@
 #include "game.h"
-#include <string>
 #include <chrono>
-#include "candy.h"
 
 
-std::istream &operator>>(std::istream &is, Gameprogress& gmp)
-{
-    is >> gmp.pointCount;
-    is >> gmp.ownsSwirl;
-    is >> gmp.ownsCarrot;
 
-    return is;
-}
 
-std::ostream &operator<<(std::ostream &os, Gameprogress& gmp)
-{
-    os << gmp.pointCount << std::endl;
-    os << gmp.ownsSwirl << std::endl;
-    os << gmp.ownsCarrot << std::endl;
 
-    return os;
-}
-
-int readPointsFile(Gameprogress& gmp){ // Lagrer poengene i fila som medlemsvariabeler til klassen Gameprogress
+int readPointsFile(ClassRoomWindow& window){ // Lagrer poengene i fila som medlemsvariabeler til klassen Gameprogress
     std::ifstream inputStream{"points.txt"};
 
     if (!inputStream) { // Sjekker om strømmen ble åpnet
         std::cout << "Could not open file" << std::endl;
     }
 
-    while(inputStream >> gmp) { 
-    }
+    inputStream >> window;
 
-    return gmp.pointCount;
+    return window.pointCount;
 
 }
 
@@ -111,7 +93,7 @@ std::vector<Student> &Classroom::getStudentVector()
 
 
 
-bool Classroom::hasCollided(Candy* &candy, int uncertainty, Gameprogress gmp) //ta inn en candy eller en peker til en candy, tenk på referanse også
+bool Classroom::hasCollided(Candy* &candy, int uncertainty, ClassRoomWindow& window) //ta inn en candy eller en peker til en candy, tenk på referanse også
 {
   
     for (int i = 0; i< studentsVector.size(); i++){
@@ -151,15 +133,14 @@ bool Classroom::hasCollided(Candy* &candy, int uncertainty, Gameprogress gmp) //
 
         if(allTrue){
             //endrer status til student
-            std::cout << "nå skal status endres" << std::endl;
             student.status = Status::GotCandy; //denne endres på
             student.gotCandy = true;
 
             //øker antall poeng i points.txt
             std::filesystem::path fileNamePoints{"points.txt"};
             std::ofstream outputStreamPoints{fileNamePoints};
-            gmp.pointCount += 1; 
-            outputStreamPoints << gmp;
+            window.pointCount += 10;
+            savePoints(window);
 
 
 

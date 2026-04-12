@@ -1,6 +1,7 @@
 #pragma once
 #include "students.h"
 #include "candy.h"
+#include "ClassRoomWindow.h"
 #include <vector>
 #include <string>
 #include <random>
@@ -9,20 +10,12 @@
 
 
 
-class Gameprogress{ //hadde vært chill å skrive over til denne, vet ikke hvorfor jeg får feilmelding når jeg prøver å bytte ut pointcount fra classroom, oh, det er fordi jeg ikke har laget en instans, kanskje gjør det i main elns?
-    public:
-        int pointCount = 0;
-        bool ownsCarrot = 0;
-        bool ownsSwirl = 0;
-        
 
-        friend std::istream& operator>>(std::istream& is, Gameprogress& gmp);
-        friend std::ostream& operator<<(std::ostream& os, Gameprogress& gmp);
-};
+// class ClassRoomWindow;
 
 void fillZPositions(std::vector<int> &zPosition);
 
-int readPointsFile(Gameprogress& gmp);
+int readPointsFile(ClassRoomWindow& window);
 
 
 class Classroom{
@@ -43,7 +36,7 @@ class Classroom{
         int xCoordinateTeacher = 500; //denne brukes ikke akkurat nå, men burde nok gjøre det!
         int yCoordinateTeacher = 270; //denne brukes
 
-        bool hasCollided(Candy* &candy, int uncertainty, Gameprogress gmp); 
+        bool hasCollided(Candy* &candy, int uncertainty, ClassRoomWindow& window); 
         
 
 };
