@@ -80,21 +80,22 @@ void ClassRoomWindow::CallbackFunctionCloseStore()
 void ClassRoomWindow::CallbackFunctionBuyCarrot()
 {
 
-    if (!ownsCarrot && pointCount > 10){//la oss si at prisen er 100, dette kan godt endres på
+    if (!ownsCarrot && pointCount >= 400){//la oss si at prisen er 100, dette kan godt endres på
         std::cout << "test" << std::endl;
         ownsCarrot = true;
-        pointCount -=10;
+        pointCount -=400;
     }
 
 }
 
 void ClassRoomWindow::CallbackFunctionBuyCandySwirl()
 {
-    
-    if (!ownsSwirl && pointCount > 5){//la oss si at prisen er 100, dette kan godt endres på
+    if (!ownsSwirl && pointCount >= 100){//la oss si at prisen er 100, dette kan godt endres på
         std::cout << "test" << std::endl;
         ownsSwirl = true;
-        pointCount -=5;
+        pointCount -=100;
+    }else{
+        std::cout << "Du har ikke nok penger" << std::endl;
     }
 }
 

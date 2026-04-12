@@ -88,6 +88,8 @@ void drawpicture(Classroom klasserom, ClassRoomWindow& window) {
     TDT4102::Image butikk("images/Butikk.png");
     TDT4102::Image candyswirl("images/Candyswirl.png");
     TDT4102::Image hanginglock("images/Hengelås.png");
+    TDT4102::Image h400("images/400lås.png");
+    TDT4102::Image h100("images/hengelås100.png");
 
     auto last_frame = std::chrono::steady_clock::now();
 
@@ -96,7 +98,7 @@ void drawpicture(Classroom klasserom, ClassRoomWindow& window) {
     //Poengoversikt:
 
     std::string buttonLabel = std::to_string(window.pointCount);
-    TDT4102::Button button {{80,29}, 37, 35, buttonLabel};
+    TDT4102::Button button {{80,29}, 100, 35, buttonLabel};
     button.setButtonColor(TDT4102::Color::white);
     button.setLabelColor(TDT4102::Color::black);
     button.setButtonColorBorder(TDT4102::Color::white);
@@ -304,7 +306,8 @@ void drawpicture(Classroom klasserom, ClassRoomWindow& window) {
             window.draw_image({1130,120}, candybar, 60,60);
 
             if (!window.ownsSwirl){
-                window.draw_image({1090,190}, hanginglock, 130,130);
+                window.draw_image({1090,190}, h100, 130,130);
+                window.draw_image({1163,278},heart, 30,30);
             }else{
                 window.buyCandySwirl.setVisible(false);
                 window.selectCandy.setVisible(true);
@@ -312,7 +315,8 @@ void drawpicture(Classroom klasserom, ClassRoomWindow& window) {
             }
 
             if(!window.ownsCarrot){
-                window.draw_image({1090,321}, hanginglock, 130,130);
+                window.draw_image({1090,321}, h400, 130,130);
+                window.draw_image({1163,405}, heart, 30,30);
 
             }else{
                 window.buyCarrot.setVisible(false);
