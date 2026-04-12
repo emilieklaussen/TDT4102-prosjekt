@@ -2,7 +2,7 @@
 #include <iostream>
 #include <chrono>
 
-//enum class Preferance{Caramel, Chocolate, Celery, Liqorice};
+enum class CandyType{Candy, CandySwirl, Carrot};
 
 
 class Candy{
@@ -18,11 +18,11 @@ class Candy{
 
         double teacherPositionY;
 
+        CandyType candytype = CandyType::Candy;
+
 
         double timeForThrow; //tid for når denne candyen blir kastet
 
-        int price;
-        int size;
 
         double xPositionCandyDouble = 0;
         double yPositionCandyDouble = 0;
@@ -42,8 +42,4 @@ bool zAboveFloor(double positionX, double positionY, double positionZ);  //hvis 
 
 
 double chargeSpeed(double t, double A); //gir en fart basert på periodisitet
-
-class Carrot : public Candy{
-    void consume() override;
-};
 

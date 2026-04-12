@@ -1,18 +1,21 @@
 #pragma once
 #include "students.h"
 #include "candy.h"
+#include "ClassRoomWindow.h"
 #include <vector>
 #include <string>
 #include <random>
 #include <fstream>
+#include <typeinfo>
 
 
-//vektor med student, velger tilfeldige tall, sjekker eagerness, over eller under tallet
-//finne en bra statisktisk fordeling
+
+
+// class ClassRoomWindow;
 
 void fillZPositions(std::vector<int> &zPosition);
 
-int readPointsFile();
+int readPointsFile(ClassRoomWindow& window);
 
 
 class Classroom{
@@ -21,9 +24,6 @@ class Classroom{
         ~Classroom(); //fjerner candiesene i candiesVector
 
         int numberOfStudents;
-
-        int pointCount;
-
 
         std::string difficulty;
 
@@ -35,13 +35,13 @@ class Classroom{
 
         int xCoordinateTeacher = 500; //denne brukes ikke akkurat nå, men burde nok gjøre det!
         int yCoordinateTeacher = 270; //denne brukes
-    
-        void moveTeacher(TDT4102::AnimationWindow window); //denne brukes ikke akkurat nå tror jeg
 
-        bool hasCollided(Candy* &candy, int uncertainty); 
+        bool hasCollided(Candy* &candy, int uncertainty, ClassRoomWindow& window); 
         
 
 };
+
+
 
 
 

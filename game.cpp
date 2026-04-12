@@ -1,26 +1,24 @@
 #include "game.h"
-#include <string>
 #include <chrono>
-#include "candy.h"
 
 
 
 
-int readPointsFile(){
+
+int readPointsFile(ClassRoomWindow& window){ // Lagrer poengene i fila som medlemsvariabeler til klassen Gameprogress
     std::ifstream inputStream{"points.txt"};
 
     if (!inputStream) { // Sjekker om strømmen ble åpnet
         std::cout << "Could not open file" << std::endl;
     }
-    int points;
 
-    while(inputStream >> points) {
-        
-    }
+    inputStream >> window;
 
-    return points;
+    return window.pointCount;
 
 }
+
+
 
 
 std::vector<TDT4102::Point> legalPositions = {
@@ -53,7 +51,6 @@ void fillZPositions(std::vector<int> &zPositions){
 Classroom::Classroom(int numberOfStudents, std::string level) //initialisere et klasserom med studenter
 {
     fillZPositions(zPositions); //burde absolutt ikke gjøres i konstruktøren
-    pointCount = readPointsFile();
 
     std::vector<std::string> genders = {"girl", "boy"};
     std::vector<char> types = {'A', 'B', 'C'};
@@ -94,12 +91,9 @@ std::vector<Student> &Classroom::getStudentVector()
     return studentsVector;
 }
 
-void Classroom::moveTeacher(TDT4102::AnimationWindow window) //brukes ikke??
-{
 
-}
 
-bool Classroom::hasCollided(Candy* &candy, int uncertainty) //ta inn en candy eller en peker til en candy, tenk på referanse også
+bool Classroom::hasCollided(Candy* &candy, int uncertainty, ClassRoomWindow& window) //ta inn en candy eller en peker til en candy, tenk på referanse også
 {
   
     for (int i = 0; i< studentsVector.size(); i++){
@@ -139,15 +133,14 @@ bool Classroom::hasCollided(Candy* &candy, int uncertainty) //ta inn en candy el
 
         if(allTrue){
             //endrer status til student
-            std::cout << "nå skal status endres" << std::endl;
             student.status = Status::GotCandy; //denne endres på
             student.gotCandy = true;
 
             //øker antall poeng i points.txt
             std::filesystem::path fileNamePoints{"points.txt"};
             std::ofstream outputStreamPoints{fileNamePoints};
-            pointCount += 1;
-            outputStreamPoints << pointCount;
+            window.pointCount += 10;
+            savePoints(window);
 
 
 
@@ -159,8 +152,4 @@ bool Classroom::hasCollided(Candy* &candy, int uncertainty) //ta inn en candy el
     return false;
 
 }
-
-
-
-
 

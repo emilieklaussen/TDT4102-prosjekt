@@ -1,8 +1,9 @@
+#pragma once
 #include "GUI.h" 
 #include "students.h"
-#include "game.h"
 #include "candy.h"
 #include "teacher.h"
+
 
 int imageWidth = 1000; //bakgrunn
 int imageHeight = 750; //disse må fikses så det ikke er whitespace
@@ -14,21 +15,8 @@ int imageWidthTeacher = 120;
 int imageHeightTeacher = static_cast<int>(3.5*imageWidthTeacher);
 
 
-ClassRoomWindow::ClassRoomWindow()
-    : AnimationWindow(50, 50, 1024, 768, "Classroom"), openStore{{100, 100}, 50, 50, "OpenStore"}, closeStore{{100,100}, 50, 50, "CloseStore"} {
-    // Here we convert the class method to a void function
-    // by binding this instance of the class to the function
-    openStore.setCallback(std::bind(&ClassRoomWindow::CallbackFunctionStore, this));
 
-    add(openStore);
-}
 
-void ClassRoomWindow::CallbackFunctionStore()
-{
-    draw_rectangle({200,200},200,200, TDT4102::Color::dark_green, TDT4102::Color::transparent);
-}
-
-// konstanter for bildene:
 
 
 //Vektor med lovlige posisjoner for studenter:
@@ -68,24 +56,19 @@ Teacher teacher;
 bool enterPressed = false;
 
 
-void storeButton(){
-    
-
-}
 
 
 
+void drawpicture(Classroom klasserom, ClassRoomWindow& window) {
 
-void drawpicture(Classroom klasserom) {
     TDT4102::Image backround("images/Backround.png");
-    ClassRoomWindow window;
 
     TDT4102::Point topLeftCorner {0, 0};
     
 
 
     //tegne bakgrunn:
-    TDT4102::Image candy1("images/candy1.png");
+
 
         // tegne studenter;
 
@@ -99,6 +82,14 @@ void drawpicture(Classroom klasserom) {
     TDT4102::Image heart("images/Heart.png");
     TDT4102::Image points("images/Points.png");
     TDT4102::Image multiplication("images/multiplication.png");
+    TDT4102::Image store("images/store.png");
+    TDT4102::Image meny("images/Meny.png");
+    TDT4102::Image carrot("images/Carrot.png");
+    TDT4102::Image butikk("images/Butikk.png");
+    TDT4102::Image candyswirl("images/Candyswirl.png");
+    TDT4102::Image hanginglock("images/Hengelås.png");
+    TDT4102::Image h400("images/400lås.png");
+    TDT4102::Image h100("images/hengelås100.png");
 
     auto last_frame = std::chrono::steady_clock::now();
 
@@ -106,31 +97,38 @@ void drawpicture(Classroom klasserom) {
 
     //Poengoversikt:
 
-    int points_int = readPointsFile();
-    std::string buttonLabel = std::to_string(points_int);
-    TDT4102::Button button {{874,6}, 37, 35, buttonLabel};
+    std::string buttonLabel = std::to_string(window.pointCount);
+    TDT4102::Button button {{80,29}, 100, 35, buttonLabel};
     button.setButtonColor(TDT4102::Color::white);
     button.setLabelColor(TDT4102::Color::black);
     button.setButtonColorBorder(TDT4102::Color::white);
     window.add(button);
 
-    //BUTIKK
-
-    /*    TDT4102::Button store {{600,600}, 37, 35, "store"};
-    store.setButtonColor(TDT4102::Color::white);
-    store.setLabelColor(TDT4102::Color::black);
-    store.setButtonColorBorder(TDT4102::Color::white);
-    window.add(store);*/
-
-    //store.setCallback(storeButton);
+    TDT4102::Image candybar("images/candy1.png");
 
 
     while(!window.should_close()) {
+
+
+        std::string candytype;
+
+        if(window.selectedCandy){
+            candytype = "candy1";
+        } else if(window.selectedCarrot){
+            candytype = "Carrot";
+        }else if(window.selectedSwirl){
+            candytype = "Candyswirl";
+        }
+
+
+        TDT4102::Image candy1("images/"+ candytype + ".png");
+
+
+
+
         window.draw_image(topLeftCorner, backround, imageWidth, imageHeight);
 
-        int points_int = readPointsFile();
-        std::string buttonLabel = std::to_string(points_int);
-        button.setLabel(buttonLabel);
+
 
         /// TING SOM HANDLER OM TIDSUTVIKLING
 
@@ -143,24 +141,25 @@ void drawpicture(Classroom klasserom) {
         total_game_time += delta_time.count();
 
 
-        // TEGNE MUS OG BAKGRUNNSBILDE
-
-        /*        TDT4102::Point mouseCoordinates = window.get_mouse_coordinates();
+        // TEGNE MUS og koordinater
+        TDT4102::Point mouseCoordinates = window.get_mouse_coordinates();
         std::string coordinateText = "    " + std::to_string(mouseCoordinates.x) + ", " + std::to_string(mouseCoordinates.y);
-        window.draw_text(mouseCoordinates, coordinateText);
-*/
-
-
+        window.draw_text({mouseCoordinates.x + 20, mouseCoordinates.y + 20 }, coordinateText);
+           
 
 
 
         // POENGOVERSIKT - bruker en knapp for å vise poengene fordi den har flere fargevalg og har runde kanter
 
-        //window.draw_rectangle({874,6},75,35, TDT4102::Color::white);
-        window.draw_image({905,6}, heart, 35,35);
-        //window.draw_image({905,15}, multiplication, 20,20);
+        std::string buttonLabel = std::to_string(window.pointCount);
+        button.setLabel(buttonLabel);
+        button.setLabel(buttonLabel);
 
-        // KJØPE NYE CANDIES
+
+
+        //window.draw_rectangle({874,6},75,35, TDT4102::Color::white);
+        window.draw_image({42,29}, heart, 35,35);
+        //window.draw_image({905,15}, multiplication, 20,20);
 
 
         // GÅR GJENNOM STUDENTENE OG ENDRER STATUS
@@ -239,7 +238,7 @@ void drawpicture(Classroom klasserom) {
             candy->throwCandy(candy->startVelocity,3.14156/2-0.1, 0., 60, total_game_time);
             double size = static_cast<int>(std::atan(1/(0.66+ candy->zPositionCandyDouble*1/13))*70); //originalt 0.66
 
-            if (klasserom.hasCollided(candy, 50)){ // candy er en peker, men funksjonen har ikke koordinatene til candiet
+            if (klasserom.hasCollided(candy, 50, window)){ // candy er en peker, men funksjonen har ikke koordinatene til candiet
                 delete candy;
                 klasserom.candiesVector.erase(klasserom.candiesVector.begin() + i);
 
@@ -288,10 +287,58 @@ void drawpicture(Classroom klasserom) {
         window.draw_image({teacher.x, klasserom.yCoordinateTeacher}, bart , imageWidthTeacher ,imageHeightTeacher);
 
 
+        //BUTIKK
 
-    
-        
+
+
+        if (window.timeForOpenWindow > 0){ // IF STORE IS OPEN
+            window.StoreIsOpen = true;
+            window.timeForOpenWindow -= delta_time.count();
+            window.closeStore.setVisible(true);
+            window.draw_image({1000,1},butikk, 300, 500);
+            window.openStore.setVisible(false);
+            window.closeStore.setVisible(true);
+            window.buyCarrot.setVisible(true);
+            window.buyCandySwirl.setVisible(true);
+
+            window.draw_image({1130,376}, carrot, 60,60);
+            window.draw_image({1160,230}, candyswirl, 60,90, 45);
+            window.draw_image({1130,120}, candybar, 60,60);
+
+            if (!window.ownsSwirl){
+                window.draw_image({1090,190}, h100, 130,130);
+                window.draw_image({1163,278},heart, 30,30);
+            }else{
+                window.buyCandySwirl.setVisible(false);
+                window.selectCandy.setVisible(true);
+                window.selectSwirl.setVisible(true);
+            }
+
+            if(!window.ownsCarrot){
+                window.draw_image({1090,321}, h400, 130,130);
+                window.draw_image({1163,405}, heart, 30,30);
+
+            }else{
+                window.buyCarrot.setVisible(false);
+                window.selectCandy.setVisible(true);
+                window.selectCarrot.setVisible(true);
+            }
+
+
+        }else{ // IF STORE IS CLOSED
+            window.StoreIsOpen = false;
+            window.closeStore.setVisible(false);
+            window.openStore.setVisible(true);
+            window.buyCarrot.setVisible(false);
+            window.buyCandySwirl.setVisible(false);
+
+            window.selectCandy.setVisible(false);
+            window.selectCarrot.setVisible(false);
+            window.selectSwirl.setVisible(false);
+        }
+            
         window.next_frame();
+        savePoints(window);
     }
 
 }
