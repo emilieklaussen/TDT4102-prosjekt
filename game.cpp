@@ -33,24 +33,17 @@ std::vector<TDT4102::Point> legalPositions = {
 
 
 std::vector<int> zPositions = {
-
+    100, 100, 100, 100, 100, 100,
+    90, 93, 90, 90, 90, 92,
+    86, 83, 83, 83, 86, 86,
+    73, 80, 73, 73, 80, 80,
+    52, 70, 62, 88, 62, 70,
+    60, 56, 56, 100, 62, 56
 };
-
-void fillZPositions(std::vector<int> &zPositions){
-    for(int i = 0; i<legalPositions.size(); i++){
-        auto & [x,y] = legalPositions.at(i); //unpacking i følge internett 
-        double z = (750 - y)/(5.25);  //VIKTIG Å SJEKKE planeEQUATION FOR Å VITE AT DISSE utrykkene SAMSVARER
-        int zint = static_cast<int>(z);
-
-        zPositions.insert(zPositions.begin(),zint);
-        
-    }
-}
 
 
 Classroom::Classroom(int numberOfStudents, std::string level) //initialisere et klasserom med studenter
 {
-    fillZPositions(zPositions); //burde absolutt ikke gjøres i konstruktøren
 
     std::vector<std::string> genders = {"girl", "boy"};
     std::vector<char> types = {'A', 'B', 'C'};
@@ -70,7 +63,7 @@ Classroom::Classroom(int numberOfStudents, std::string level) //initialisere et 
         } // siden jeg ikke har noen gutt C
 
         //
-        Student s{0.005,0.01,legalPositions.at(i), zPositions.at(i), genders.at(genderint), types.at(typeint)}; //z positions.at(i) gir
+        Student s{0.00000008,0.008,legalPositions.at(i), zPositions.at(i), genders.at(genderint), types.at(typeint)}; //z positions.at(i) gir
         Classroom::studentsVector.push_back(s);
         //std::cout << studentsVector.at(i) << std::endl; // PRINTER STUDENTENE I CLASSROOM
 

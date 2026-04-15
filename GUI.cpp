@@ -202,7 +202,6 @@ void drawpicture(Classroom klasserom, ClassRoomWindow& window) {
             }
             
 
-
         // KASTE EN CANDY NÅR ENTER TRYKKES
 
         bool lastEnterPress = enterPressed;
@@ -218,7 +217,7 @@ void drawpicture(Classroom klasserom, ClassRoomWindow& window) {
 
         window.draw_rectangle(positionBlackRectangle, widthRectangle , heightRectangle, TDT4102::Color::black);
 
-        if (enterPressed){ 
+        if (enterPressed){
             double startSpeed = chargeSpeed(total_game_time, heightRectangle);
             int startSpeedint = static_cast<int>(startSpeed); //gjør startspeeden til int for tegning av boks
             window.draw_rectangle(positionRedRectangle, widthRectangle, - startSpeedint, TDT4102::Color::red);
@@ -235,7 +234,7 @@ void drawpicture(Classroom klasserom, ClassRoomWindow& window) {
 
         for(int i = 0; i<klasserom.candiesVector.size(); i++){
             Candy* candy = klasserom.candiesVector.at(i);
-            candy->throwCandy(candy->startVelocity,3.14156/2 - 0.2, 0., 90, total_game_time);
+            candy->throwCandy(candy->startVelocity,3.14156/2 - 0.2, 0., 90, total_game_time); //originalt: 3.14156/2 - 0.2
             double size = static_cast<int>(std::atan(1/(0.66+ candy->zPositionCandyDouble*1/26))*70); //originalt 0.66
 
             if (klasserom.hasCollided(candy, 50, window)){ // candy er en peker, men funksjonen har ikke koordinatene til candiet

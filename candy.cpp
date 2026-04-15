@@ -22,6 +22,7 @@ double chargeSpeed(double t, double A) //t er tid som går framover, A er en kon
 }
 
 void Candy::throwCandy(double v0, double teta, double phi, double g, double gametime) // gametime er game duration, time for throw er antall tid akkurat da tiden ble kasta
+
 {
     //at any time t, the projectiles horizontal and vertical position are (når x er origo)
 

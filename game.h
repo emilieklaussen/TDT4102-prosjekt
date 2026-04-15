@@ -13,7 +13,6 @@
 
 // class ClassRoomWindow;
 
-void fillZPositions(std::vector<int> &zPosition);
 
 int readPointsFile(ClassRoomWindow& window);
 
