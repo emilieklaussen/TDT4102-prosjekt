@@ -123,7 +123,7 @@ bool Classroom::hasCollided(Candy* &candy, int uncertainty, ClassRoomWindow& win
 
         }
 
-    /*    std::cout <<"Z student: "<< student.placementZ << " Z candy: " << candy->zPositionCandyDouble << std::endl;
+    std::cout <<"Z student: "<< student.placementZ << " Z candy: " << candy->zPositionCandyDouble << std::endl; /*
     std::cout <<"X student: "<< xStudent << " X candy: " << candy->xPositionCandyDouble << std::endl;
     std::cout <<"Y student: "<< yStudent << " Y candy: " << candy->yPositionCandyDouble << std::endl;
 */
@@ -141,8 +141,6 @@ bool Classroom::hasCollided(Candy* &candy, int uncertainty, ClassRoomWindow& win
             std::ofstream outputStreamPoints{fileNamePoints};
             window.pointCount += 10;
             savePoints(window);
-
-            std::cout << candy->zPositionCandyDouble << std::endl;
 
 
 
