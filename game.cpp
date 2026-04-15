@@ -39,7 +39,7 @@ std::vector<int> zPositions = {
 void fillZPositions(std::vector<int> &zPositions){
     for(int i = 0; i<legalPositions.size(); i++){
         auto & [x,y] = legalPositions.at(i); //unpacking i følge internett 
-        double z = (750 - y)/13.75;  //VIKTIG Å SJEKKE planeEQUATION FOR Å VITE AT DISSE utrykkene SAMSVARER
+        double z = (750 - y)/(5.25);  //VIKTIG Å SJEKKE planeEQUATION FOR Å VITE AT DISSE utrykkene SAMSVARER
         int zint = static_cast<int>(z);
 
         zPositions.insert(zPositions.begin(),zint);
@@ -70,7 +70,7 @@ Classroom::Classroom(int numberOfStudents, std::string level) //initialisere et 
         } // siden jeg ikke har noen gutt C
 
         //
-        Student s{0.05,0.1,legalPositions.at(i), zPositions.at(i), genders.at(genderint), types.at(typeint)}; //z positions.at(i) gir
+        Student s{0.005,0.01,legalPositions.at(i), zPositions.at(i), genders.at(genderint), types.at(typeint)}; //z positions.at(i) gir
         Classroom::studentsVector.push_back(s);
         //std::cout << studentsVector.at(i) << std::endl; // PRINTER STUDENTENE I CLASSROOM
 
@@ -109,16 +109,16 @@ bool Classroom::hasCollided(Candy* &candy, int uncertainty, ClassRoomWindow& win
 
         raisedTrue = (student.status == Status::Raised) or (student.status == Status::Unhappy); //den kan få godteri hvis sur eller hånd oppe
 
-        if((student.placementZ - uncertainty/7 < candy->zPositionCandyDouble) && (candy->zPositionCandyDouble< student.placementZ + uncertainty/7)){ // z-aksen må ha en annen usikkerhet
+        if((student.placementZ - uncertainty/8 < candy->zPositionCandyDouble) && (candy->zPositionCandyDouble< student.placementZ + uncertainty/8)){ // z-aksen må ha en annen usikkerhet
             zPositionTrue = true; //hvis betingelsen er sann setter den boolen som true
 
         };
-        if((xStudent - uncertainty < candy->xPositionCandyDouble) && (candy->xPositionCandyDouble < xStudent + uncertainty)){
+        if((xStudent - uncertainty *0.75 < candy->xPositionCandyDouble) && (candy->xPositionCandyDouble < xStudent + uncertainty * 1.25)){
             xPositionTrue = true;
 
         };
 
-        if((yStudent - uncertainty < candy->yPositionCandyDouble) && (candy->yPositionCandyDouble < yStudent + uncertainty*2)){
+        if((yStudent-10 - uncertainty < candy->yPositionCandyDouble) && (candy->yPositionCandyDouble  - 10 < yStudent + uncertainty*1.75)){
             yPositionTrue = true;
 
         }
@@ -141,6 +141,8 @@ bool Classroom::hasCollided(Candy* &candy, int uncertainty, ClassRoomWindow& win
             std::ofstream outputStreamPoints{fileNamePoints};
             window.pointCount += 10;
             savePoints(window);
+
+            std::cout << candy->zPositionCandyDouble << std::endl;
 
 
 

@@ -195,8 +195,8 @@ void drawpicture(Classroom klasserom, ClassRoomWindow& window) {
             auto & [x,y] = student.placement;
 
             if(student.status == Status::GotCandy){
-                int size = static_cast<int>(std::atan(1/(0.66+ student.placementZ*1/13))*70);
-                window.draw_image({x,y-size}, heart, size ,size );
+                int size = static_cast<int>(std::atan(1/(0.66+ student.placementZ*1/26))*70);
+                window.draw_image({x,y-size}, heart, size , size );
                 }
 
             }
@@ -235,8 +235,8 @@ void drawpicture(Classroom klasserom, ClassRoomWindow& window) {
 
         for(int i = 0; i<klasserom.candiesVector.size(); i++){
             Candy* candy = klasserom.candiesVector.at(i);
-            candy->throwCandy(candy->startVelocity,3.14156/2-0.1, 0., 60, total_game_time);
-            double size = static_cast<int>(std::atan(1/(0.66+ candy->zPositionCandyDouble*1/13))*70); //originalt 0.66
+            candy->throwCandy(candy->startVelocity,3.14156/2 - 0.2, 0., 90, total_game_time);
+            double size = static_cast<int>(std::atan(1/(0.66+ candy->zPositionCandyDouble*1/26))*70); //originalt 0.66
 
             if (klasserom.hasCollided(candy, 50, window)){ // candy er en peker, men funksjonen har ikke koordinatene til candiet
                 delete candy;

@@ -26,8 +26,10 @@ void Candy::throwCandy(double v0, double teta, double phi, double g, double game
     //at any time t, the projectiles horizontal and vertical position are (når x er origo)
 
     xPositionCandyDouble = teacherPositionX + v0*(gametime - timeForThrow)*std::cos(teta)*std::sin(phi);
-    zPositionCandyDouble = v0*(gametime - timeForThrow)*std::cos(teta)*std::cos(phi)/2; 
+    zPositionCandyDouble = v0*(gametime - timeForThrow)*std::cos(teta)*std::cos(phi); 
     yPositionCandyDouble = teacherPositionY + 350 - v0*(gametime - timeForThrow)*std::sin(teta) + g*(gametime - timeForThrow) * (gametime - timeForThrow); //konstanten foran må være skjermlengde, pluss istedenfor minus?
+
+    std::cout << zPositionCandyDouble << std::endl;
 }
 
 
@@ -50,7 +52,7 @@ int Candy::makeCandyYPosInt()
 bool zAboveFloor(double positionX, double positionY, double positionZ){ //definerer et plan i klasserommet vårt (gulv) og sjekker om en posisjon er under
 
     // parametrisert plan for gulvet:
-    double planeEquation = 0*positionX + 1*positionY + 13.75*positionZ - 750;
+    double planeEquation = 0*positionX + 1*positionY + 5.25*positionZ - 750;
 
     //double planeEquation = -4133.89*positionX + 19916.6*positionY + 122850*positionZ- 12131497.9; //
 
