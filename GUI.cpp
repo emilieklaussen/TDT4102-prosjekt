@@ -78,7 +78,7 @@ void drawpicture(Classroom klasserom, ClassRoomWindow& window) {
     har jo en posisjon i klassen sin, så dette kan plasseres et helt annet sted), f.eks kan 
     man bare hente ut den ferdige posisjonen til hver student*/
 
-    TDT4102::Image boy("images/bulk-image-crop/girlidle.png");
+    //TDT4102::Image boy("images/bulk-image-crop/girlidle.png");
     TDT4102::Image heart("images/Heart.png");
     TDT4102::Image points("images/Points.png");
     TDT4102::Image multiplication("images/multiplication.png");
@@ -281,7 +281,7 @@ void drawpicture(Classroom klasserom, ClassRoomWindow& window) {
         }
 
 
-        TDT4102::Image bart("/Users/emiliekristinnygard/Documents/C++/Prosjekt/images/teacherbetter.png");
+        TDT4102::Image bart("images/teacherbetter.png");
 
         window.draw_image({teacher.x, klasserom.yCoordinateTeacher}, bart , imageWidthTeacher ,imageHeightTeacher);
 
